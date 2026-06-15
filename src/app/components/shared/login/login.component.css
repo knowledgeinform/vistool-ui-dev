@@ -1,0 +1,46 @@
+.login-container{
+  padding: 2em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  height: 70vh;
+  align-items: center;
+}
+
+.login-container mat-card {
+  padding: 2em;
+  flex: 0.25
+}
+
+form {
+  padding-top: 1em;
+}
+
+button {
+  margin-top: 1.5em;
+}
+
+h3[name="title"], 
+.frontpage-line-2 {
+  text-align: right;
+  color: darkblue;
+  margin-right: 10%;
+}
+
+img.space-logo {
+  /* height: 100%; */
+  margin-left: 10%;
+}
+
+.space-login-column {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.space-login-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}

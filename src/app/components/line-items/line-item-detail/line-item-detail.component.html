@@ -1,0 +1,272 @@
+<div class="base-container">
+    <div fxLayout="row" fxLayoutGap="20px">
+      <h1>Work Authorization 026080</h1>
+      <!-- <mat-chip class="chip-small">P&P</mat-chip> -->
+    </div>
+
+    <table class="subheading">
+        <th>Subsystem:</th><td><a href="#">AOS</a></td>
+        <th>TA #:</th><td><a href="#">CW23QFAL</a></td>
+        <th>Engineer:</th><td><a href="#">James Brennan</a></td>
+        <th>Due Date</th><td>7/30/2021</td>
+
+    </table>
+
+    <mat-spinner *ngIf="isLoading"></mat-spinner>
+    <div *ngIf="!isLoading" class="panels-container">
+        <mat-expansion-panel class="panel status-green" expanded hideToggle>
+            <mat-expansion-panel-header class="panel-title">
+                <mat-panel-title>
+                    Status&nbsp;
+                    <mat-chip-list><mat-chip class="fill-green chip-small">IN PROCESS</mat-chip></mat-chip-list>
+                    <mat-icon matTooltip="This Work Authorization has been expedited.">priority_high</mat-icon>
+                </mat-panel-title>
+                <mat-panel-description>
+                </mat-panel-description>
+            </mat-expansion-panel-header>
+            <form class="status-panel-form">
+                <div>
+                    <h3><b>General</b></h3>
+                    <mat-form-field>
+                        <mat-label>Priority</mat-label>
+                        <mat-select [(value)]="selectedPriority" matNativeControl required>
+                            <mat-option value="1">1</mat-option>
+                            <mat-option value="2">2</mat-option>
+                            <mat-option value="3">3</mat-option>
+                            <mat-option value="4">4</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Location</mat-label>
+                        <mat-select [(value)]="selectedLocation" matNativeControl required>
+                            <mat-option *ngFor="let location of locations" [value]="location.value">
+                                {{location.viewValue}}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>WO Exists</mat-label>
+                        <mat-select [(value)]="selectedWO" matNativeControl required>
+                            <mat-option value="Y">Approved in VE</mat-option>
+                            <mat-option value="y">Awaiting Approval in VE</mat-option>
+                            <mat-option value="N">Not Created</mat-option>
+                            <mat-option value="BLANK">TBD</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <h3><b>Kits</b></h3>
+                    <mat-form-field>
+                        <mat-label>EEE Kit</mat-label>
+                        <mat-select [(value)]="selectedEEEKit" matNativeControl required>
+                            <mat-option value="N">Kit Not Received</mat-option>
+                            <mat-option value="S">Short Parts</mat-option>
+                            <mat-option value="P">Partial</mat-option>
+                            <mat-option value="Y">Complete Kit</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Mech Kit</mat-label>
+                        <mat-select [(value)]="selectedMechKit" matNativeControl required>
+                            <mat-option value="N">Kit Not Received</mat-option>
+                            <mat-option value="S">Short Parts</mat-option>
+                            <mat-option value="P">Partial</mat-option>
+                            <mat-option value="Y">Complete Kit</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Kit Part Due Date</mat-label>
+                        <input matInput [matDatepicker]="kitPicker" [formControl]="date">
+                        <mat-datepicker-toggle matSuffix [for]="kitPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #kitPicker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <h3><b>Dates</b></h3>
+                    <mat-form-field>
+                        <mat-label>Target Start Date</mat-label>
+                        <input matInput [matDatepicker]="startPicker" [formControl]="date">
+                        <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #startPicker></mat-datepicker>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Estimated Time to Test</mat-label>
+                        <input matInput [matDatepicker]="ettPicker" [formControl]="date">
+                        <mat-datepicker-toggle matSuffix [for]="ettPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #ettPicker></mat-datepicker>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Estimated Time to Complete</mat-label>
+                        <input matInput [matDatepicker]="etcPicker" [formControl]="date">
+                        <mat-datepicker-toggle matSuffix [for]="etcPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #etcPicker></mat-datepicker>
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Date Complete</mat-label>
+                        <input matInput [matDatepicker]="completePicker">
+                        <mat-datepicker-toggle matSuffix [for]="completePicker"></mat-datepicker-toggle>
+                        <mat-datepicker #completePicker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <h3><b>People</b></h3>
+                    <mat-form-field>
+                        <mat-label>Mfg Engineer</mat-label>
+                        <!-- <mat-select [(value)]="selectedWO" matNativeControl readonly required>
+                            <mat-option value="Y">Approved in VE</mat-option>
+                            <mat-option value="y">Awaiting Approval in VE</mat-option>
+                            <mat-option value="N">Not Created</mat-option>
+                            <mat-option value="BLANK">Zahscha Gonzalez-Medley</mat-option>
+                        </mat-select> -->
+                        <input matInput readonly value="Zahscha Gonzalez-Medley">
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>Current Technician</mat-label>
+                        <mat-select [(value)]="selectedWO" matNativeControl required>
+                            <mat-option value="Y">Approved in VE</mat-option>
+                            <mat-option value="y">Awaiting Approval in VE</mat-option>
+                            <mat-option value="N">Not Created</mat-option>
+                            <mat-option value="BLANK">Kelly Fox</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div>
+                    <h3>
+                        <b>Pick and Place&nbsp;</b>
+                        <mat-checkbox ng-true-value="A" ng-false-value="B" [ngModelOptions]="{standalone: true}" [(ngModel)]="check"></mat-checkbox>
+                    </h3>
+                    <div *ngIf="check">
+                        <mat-checkbox class="checkbox-form-field">Labeled</mat-checkbox>
+                        <mat-checkbox class="checkbox-form-field">Loaded</mat-checkbox>
+                    <mat-form-field>
+                        <mat-label># of magazinzes</mat-label>
+                        <mat-select [(value)]="selectedPriority" matNativeControl required>
+                            <mat-option value="1">1</mat-option>
+                            <mat-option value="2">2</mat-option>
+                            <mat-option value="3">3</mat-option>
+                            <mat-option value="4">4</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div>
+                        <mat-form-field class="w-100">
+                            <mat-label>Notes</mat-label>
+                            <textarea rows="5" matInput></textarea>
+                        </mat-form-field>
+                    </div>
+                    </div>
+                </div>
+            </form>
+                <!-- <li>P&P - (1) Labeled, (2) Loaded, (3) Size and Magazines, (4) P&P Notes</li>
+                <li>Next Steps?</li>
+                <li>Custom Fixture Ordered and Here?</li>
+                <li>Action Items?</li> -->
+        </mat-expansion-panel>
+        <mat-expansion-panel expanded class="panel" hideToggle>
+            <mat-expansion-panel-header class="panel-title">
+                <mat-panel-title>
+                    Line Items&nbsp;
+                    <mat-chip-list><mat-chip class="chip-small">2</mat-chip></mat-chip-list>
+                </mat-panel-title>
+                <mat-panel-description>
+                </mat-panel-description>
+            </mat-expansion-panel-header>
+            <div>
+                <mat-divider></mat-divider>
+                <div class="line-item">
+                    <h3>
+                        <b>1. <a href="#">7480-5460-09C</a> (230 - 233): Diamondback PA&nbsp;</b>
+                        <mat-chip class="chip-small" matTooltip="Non-AS9100 Flight Hardware Customizable Flow">B</mat-chip>
+                    </h3>
+                    <table class="subheading">
+                        <th>Assigned To:</th><td><a href="#">Zahscha Gonzalez-Medley</a></td>
+                        <th>Qty Completed:</th><td><input class="qty-completed" value="3"/>/4</td>
+                        <th>Last Completed:</th>
+                        <td>
+                            <mat-form-field class="mat-form-field-small">
+                                <!-- <mat-label>Estimated Time to Test</mat-label> -->
+                                <input matInput [matDatepicker]="lineItem1Picker" [formControl]="date">
+                                <mat-datepicker-toggle matSuffix [for]="lineItem1Picker"></mat-datepicker-toggle>
+                                <mat-datepicker #lineItem1Picker></mat-datepicker>
+                            </mat-form-field>
+                        </td>
+
+                    </table>
+                </div>
+                <mat-divider></mat-divider>
+                <div class="line-item">
+                    <h3>
+                        <b>2. <a href="#">7480-5460-09C</a> (234 - 240): Diamondback PA&nbsp;</b>
+                        <mat-chip class="chip-small" matTooltip="Non-AS9100 Flight Hardware Customizable Flow">B</mat-chip>
+                    </h3>
+                    <table class="subheading">
+                        <th>Assigned To:</th><td><a href="#">Kelly Fox</a></td>
+                        <th>Qty Completed:</th><td><input class="qty-completed" value="4"/>/6</td>
+                        <th>Last Updated:</th>
+                        <td>
+                            <mat-form-field class="mat-form-field-small">
+                                <!-- <mat-label>Estimated Time to Test</mat-label> -->
+                                <input matInput [matDatepicker]="lineItem2Picker" [formControl]="date">
+                                <mat-datepicker-toggle matSuffix [for]="lineItem2Picker"></mat-datepicker-toggle>
+                                <mat-datepicker #lineItem2Picker></mat-datepicker>
+                            </mat-form-field>
+                        </td>
+                    </table>
+                </div>
+                <mat-divider></mat-divider>
+            </div>
+        </mat-expansion-panel>
+        <mat-expansion-panel class="panel" hideToggle>
+            <mat-expansion-panel-header class="panel-title">
+                <mat-panel-title>
+                    Activity
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-tab-group>
+                <mat-tab label="Comments">
+                    <form class="comment-box">
+                        <mat-form-field class="w-100">
+                            <mat-label>Leave a comment</mat-label>
+                            <textarea rows="5" matInput></textarea>
+                        </mat-form-field>
+                        <button mat-flat-button color="primary">Submit</button>
+                    </form>
+                    <mat-divider></mat-divider>
+                    <mat-card class="comment-card">
+                        <mat-card-header>
+                          <div mat-card-avatar class="example-header-image"></div>
+                          <mat-card-title>Matt Love</mat-card-title>
+                          <mat-card-subtitle>5/25/2021 12:58 AM</mat-card-subtitle>
+                        </mat-card-header>
+                        <mat-card-content>
+                          <p>
+                            This is the most recent comment for this Work Authorization.
+                          </p>
+                        </mat-card-content>
+                        <mat-card-actions>
+                          <button mat-button>REPLY</button>
+                        </mat-card-actions>
+                      </mat-card>
+                      <mat-card class="comment-card">
+                        <mat-card-header>
+                          <div mat-card-avatar class="example-header-image"></div>
+                          <mat-card-title>Matt Love</mat-card-title>
+                          <mat-card-subtitle>5/23/2021 11:31 AM</mat-card-subtitle>
+                        </mat-card-header>
+                        <mat-card-content>
+                          <p>
+                            This is the first comment for this Work Authorization.
+                          </p>
+                        </mat-card-content>
+                        <mat-card-actions>
+                          <button mat-button>REPLY</button>
+                        </mat-card-actions>
+                      </mat-card>
+                </mat-tab>
+                <mat-tab label="History">
+                    List of changes made for this WA
+                </mat-tab>
+              </mat-tab-group>
+        </mat-expansion-panel>
+    </div>
+
+</div>

@@ -1,0 +1,59 @@
+.dialog-content {
+  min-width: 720px;
+  max-width: 960px;
+}
+
+.summary {
+  display: flex;
+  gap: 24px;
+  margin: 12px 0 16px;
+  font-weight: 600;
+}
+
+.group-heading {
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+.field-card {
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.field-label {
+  font-weight: 600;
+}
+
+.field-status.resolved {
+  color: #0a7f39;
+}
+
+.field-status.unresolved {
+  color: #b42318;
+}
+
+.field-values {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.resolution-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.manual-field {
+  width: 100%;
+  margin-top: 12px;
+}

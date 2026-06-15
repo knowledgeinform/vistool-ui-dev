@@ -1,0 +1,224 @@
+.mat-expansion-panel-header-title {
+    flex-direction: column;
+}
+
+.panel-subtitle {
+    color: gray;
+    font-size: 12px;
+}
+
+.mat-card-avatar {
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.mat-card-avatar-inline {
+    vertical-align: bottom;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+table {
+    width: 100%;
+}
+
+.page-body {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.status-green {
+    border-left: 5px solid green;
+}
+
+.panels-container {
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+.panel {
+    margin-bottom: 3px;
+}
+
+.example-header-image {
+    background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+    background-size: cover;
+}
+
+.subheading {
+    margin-top: -20px;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.comment-card {
+    background-color: #eee;
+    margin-top: 10px;
+}
+
+.comment-box {
+    margin-bottom: 10px;
+}
+
+.mat-form-field-small { 
+    margin-top: 0px;
+    border-top-width: 0px;
+}
+
+.checkbox-form-field {
+    margin-right: 16px;
+}
+
+.panels-container {
+    margin-bottom: 20px;
+}
+
+.line-item {
+    padding-bottom: 15px;
+    padding-top: 10px;
+}
+
+.mat-card-header .mat-card-title {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.mat-card-subtitle {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.mat-card-content {
+    margin-bottom: 8px;
+}
+
+.search-bar {
+    margin-bottom: 8px;
+    width: 95%;
+    margin-top: 10px;
+}
+
+.mat-expansion-panel-header.mat-expanded {
+    height: 48px;
+}
+
+.mat-expansion-panel-content {
+    display: none;
+}
+
+mat-sidenav {
+    width: 400px;
+    float: right;
+    padding-left: 10px;
+}
+
+.sidenav-title {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+th {
+    text-align: left;
+    color: gray;
+    font-weight: lighter;
+    width: 140px;
+}
+
+tr {
+    height: 42px;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.h-100 {
+    height: 100%;
+}
+
+.container {
+    position: absolute;
+    width: 100%;
+    height: calc(100% - 105px);
+}
+
+.sidebar-section {
+    margin-bottom:8px;
+}
+
+
+  /*Sidebar Input Field rules*/
+.sb-input{
+    box-shadow: none;
+    border-color: none;
+    border:1px solid black;
+    max-height:28px;
+}
+.sb-input:focus {
+    outline:none;
+    border:1px solid #6200EE;
+}
+.input-base {
+    border-radius: 5px; 
+}
+.s-input {
+    min-width:150px;
+    max-width:30%;
+}
+.m-input {
+    min-width:250px;
+    max-width:60%
+}
+.l-input {
+    min-width:350px;
+    max-width:80%;
+}
+.xl-input {
+    min-width:350px;
+    max-width: 100%;
+}
+.p-05 {
+    padding:.5em;
+}
+.read-only-input {
+    background-color: #dedede;
+    border: none;
+    border-radius: 5px;
+    cursor:not-allowed;
+}
+.sb-input.read-only-input:focus {
+    border:none;
+}
+/*END Sidebar Input Field rules*/
+
+
+.sidebar-body {
+    overflow:auto;
+    height: calc(100% - 55px);
+}
+
+.sidebar-expansion-panel {
+    box-shadow: none;
+    padding-right:8px;
+    padding-top: 8px;
+}
+
+.sidebar-expansion-panel-header {
+    padding: 0px;
+    background: transparent !important;
+    height: 24px !important;
+}
+
+.sidebar-expansion-panel-body {
+    margin-left: -24px;
+    margin-right: -24px;
+}
+
+mat-spinner {
+  margin: 3em auto;
+}

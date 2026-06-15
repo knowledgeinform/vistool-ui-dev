@@ -1,0 +1,40 @@
+<h1 mat-dialog-title>{{dialogConfig.title}}</h1>
+<form [formGroup]="quantityToSplitFormGroup">
+<div mat-dialog-content>
+        <mat-form-field class="mat-form-field">
+            <mat-label>Enter number of new rows to add to the table</mat-label>
+            <input matInput
+                type="number"
+                step="1"
+                min="1"
+                [max]="maxRowQuantity()"
+                matToolTip="Number of new rows you would like to add as a result of this split."
+                [(ngModel)]="dialogConfig.data.numberOfRows"
+                required
+                formControlName="numberOfRowsToSplit"
+           >
+        </mat-form-field>
+        <mat-form-field class="mat-form-field">
+            <mat-label>Enter number of items for each new row</mat-label>
+            <input matInput
+                type="number"
+                step="1"
+                min="1"
+                [max]="maxQuantityPerRow()"
+                matTooltip="This is the quantity that will be assigned to the new row."
+                [(ngModel)]="dialogConfig.data.splitQuantity"
+                required
+                formControlName="quantityToSplit"
+            >
+            <mat-error
+                *ngIf="quantityToSplitFormGroup.get('quantityToSplit').invalid && (quantityToSplitFormGroup.get('quantityToSplit').dirty || quantityToSplitFormGroup.get('quantityToSplit').touched)">
+                {{getErrorMessage()}}
+            </mat-error>
+        </mat-form-field>
+        <p><mat-icon class="icon-align" aria-hidden="false" aria-label="Warning icon for row split dialog">warning</mat-icon><strong> Once items are split, they cannot be merged back.</strong></p>
+</div>
+<div mat-dialog-actions>
+    <button mat-raised-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="dialogConfig.data" [disabled]="!quantityToSplitFormGroup.valid">Save New Row</button>
+</div>
+</form>

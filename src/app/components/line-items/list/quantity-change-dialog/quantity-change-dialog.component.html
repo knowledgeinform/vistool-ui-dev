@@ -1,0 +1,18 @@
+<h1 mat-dialog-title>Change Resolver</h1>
+<mat-dialog-content>
+    <p>Work Authorization Number: {{ waNumber }} </p>
+    <p>Previous Quantity: <strong>{{data?.originalQuantity}}</strong></p>
+    <p>Current Quantity: <strong>{{ data?.originalQuantity + data?.qtyChange }}</strong></p>
+    <wj-flex-grid #grid
+    [(itemsSource)]="items"
+    [headersVisibility]="'Column'">
+    <wj-flex-grid-column header="Work Auth Part #" [binding]="'workAuthorizationPartNumber'"></wj-flex-grid-column>
+    <wj-flex-grid-column header="Quantity" [binding]="'quantity'"></wj-flex-grid-column>
+    <wj-flex-grid-column header="Next Steps" [binding]="'nextSteps'"></wj-flex-grid-column>
+    </wj-flex-grid>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button mat-raised-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="items">Update Quantities</button>
+</mat-dialog-actions>

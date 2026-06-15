@@ -1,0 +1,65 @@
+.subheading {
+    margin-top: -20px;
+}
+
+.checkbox-form-field {
+    margin-right: 16px;
+}
+
+.sb-input{
+    box-shadow: none;
+    border-color: none;
+    border:1px solid black;
+    padding: .5em;
+}
+
+.sb-input:focus {
+    outline:none;
+    border:1px solid #6200EE;
+}
+
+.sb-input.read-only-input:focus {
+    border:none;
+}
+
+.read-only-input {
+    background-color: #dedede;
+    border: none;
+    border-radius: 5px;
+    cursor:not-allowed;
+}
+
+.sidebar-body {
+  padding-bottom: 20px;
+  height: 100%
+}
+
+.sidebar-expansion-panel-body {
+    margin-left: -14px;
+    margin-right: -14px;
+}
+
+.sidenav-title {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 10px;
+}
+
+.steps-list {
+    min-height: 50px;
+    max-height: 200px;
+    overflow: auto;
+}
+
+.autocomplete-item {
+    height: 50px;
+}
+
+input[type='number'] {
+    -moz-appearance:textfield;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}

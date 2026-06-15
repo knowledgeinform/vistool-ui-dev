@@ -1,0 +1,46 @@
+<div class="base-container">
+  <div class="container" *ngIf="pageIsLoaded; else loadingPlaceholder">
+    <h1>Admin Functions</h1>
+    <div>
+      <h2>Set User Roles</h2>
+      <mat-icon class="material-icons icon-align">search</mat-icon>
+      <mat-form-field>
+        <input matInput [(ngModel)]="userSearchQuery" placeholder="Enter a user's 5-2-1" />
+      </mat-form-field>
+      <button mat-icon-button (click)="retrieveUserByUsername()"
+              color="primary"
+              matTooltip="Select user for assignment">
+        <mat-icon class="material-icons">add_circle</mat-icon>
+      </button>
+      <hr>
+      <div class="user-container"
+          *ngFor="let user of usersToAssignRolesTo; let i = index">
+
+        <mat-form-field>
+          <input matInput readonly="true" [value]="user.displayName" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Select a role for this user</mat-label>
+          <mat-select [(ngModel)]="user.vistoolUserRole">
+            <mat-option [value]="VistoolUserRoleNames.VIEWER">VIEWER</mat-option>
+            <mat-option disabled="true" [value]="VistoolUserRoleNames.COMMENTER">COMMENTER</mat-option>
+            <mat-option [value]="VistoolUserRoleNames.EDITOR">EDITOR</mat-option>
+            <mat-option [value]="VistoolUserRoleNames.ADMIN">ADMIN</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button *ngIf="usersToAssignRolesTo.length > 0"
+          mat-icon-button
+          (click)="saveUserAssignments()">
+          <mat-icon class="material-icons">save</mat-icon>
+        </button>
+        <button mat-icon-button (click)="removeUserFromAssignments(user)">
+          <mat-icon class="material-icons">delete</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  <ng-template #loadingPlaceholder>
+    <div class="container">Checking user role...</div>
+    <mat-progress-bar class="container" mode="indeterminate"></mat-progress-bar>
+  </ng-template>
+</div>

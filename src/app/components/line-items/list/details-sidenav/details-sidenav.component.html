@@ -1,0 +1,149 @@
+<div *ngIf="!_.isNil(flex) && !_.isNil(flex.collectionView) && !_.isNil(row)">
+    <div class="sidenav-title">
+        <div>
+            <h2>{{ nonFormFields.title }}</h2>
+            <div class="subheading"><small>{{ nonFormFields.subtitle }}</small></div>
+        </div>
+        <button mat-icon-button (click)="close()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <mat-divider></mat-divider>
+    <div class="sidebar-body">
+
+        <mat-expansion-panel class="sidebar-expansion-panel" expanded>
+            <mat-expansion-panel-header class="sidebar-expansion-panel-header">
+                <mat-panel-title>
+                    <b>Steps</b>
+                </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="sidebar-expansion-panel-body">
+                <div fxLayout="column" fxLayoutAlign="center stretch" fxLayoutGap="20px">
+                    <div fxLayout="column" [matTooltip]="tooltips[columnBindings.CURRENT_STEP]" matTooltipShowDelay="1000" matTooltipPosition="left">
+                        Current Step
+                        <input
+                            class="sb-input read-only-input"
+                            [ngModel]="nonFormFields.currentStep"
+                            readonly >
+                    </div>
+
+                    <div fxLayout="column" [matTooltip]="tooltips[columnBindings.NEXT_STEPS]" matTooltipShowDelay="1000" matTooltipPosition="left">
+                        Next Steps
+                        <mat-list class="steps-list" dense>
+                            <mat-list-item *ngFor="let step of nonFormFields.nextSteps">
+                                {{ step }}
+                            </mat-list-item>
+                        </mat-list>
+                    </div>
+
+                    <mat-checkbox
+                        [color]="'primary'"
+                        (change)="toggleShowCompletedItems($event.checked)">Show completed steps?</mat-checkbox>
+                </div>
+            </div>
+        </mat-expansion-panel>
+
+        <form [formGroup]="sidenavFormGroup">
+            <div *ngFor="let section of sectionBindings" [formGroupName]="section.title">
+                <mat-expansion-panel class="sidebar-expansion-panel">
+                    <mat-expansion-panel-header class="sidebar-expansion-panel-header">
+                        <mat-panel-title>
+                            <b>{{ section.title }}</b>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="sidebar-expansion-panel-body">
+                        <div fxLayout="column" fxLayoutGap="20px">
+                            <div fxLayout="row" fxLayoutGap="10px" fxLayoutAlign="none center" *ngFor="let field of section.fields">
+                                <div fxFlex="40%" [matTooltip]="tooltips[field.binding]" matTooltipShowDelay="1000" matTooltipPosition="left">
+                                    {{ field.header }}
+                                </div>
+                                <div fxFlex="60%">
+
+                                    <ng-container [ngSwitch]="field.dataType">
+                                        <ng-container *ngSwitchCase="dataTypes.String">
+
+                                            <mat-select
+                                                fxFlex="grow"
+                                                *ngIf="field.dataMap && !field.isReadOnly; else showInputFields"
+                                                class="sb-input"
+                                                [formControlName]="field.binding">
+
+                                                <mat-option *ngFor="let option of field.dataMap.collectionView.items" [value]="option.key">
+                                                    {{option.name}}
+                                                </mat-option>
+                                            </mat-select>
+                                            <ng-template #showInputFields>
+                                                <input
+                                                    fxFlex="grow"
+                                                    *ngIf="field.binding !== columnBindings.LINKED_WORK_ORDER"
+                                                    class="sb-input"
+                                                    (blur)="onBlur($event, true, field.binding)"
+                                                    [class.read-only-input]="field.isReadOnly"
+                                                    [readonly]="field.isReadOnly"
+                                                    [formControlName]="field.binding"/>
+
+                                                <input
+                                                    fxFlex="grow"
+                                                    *ngIf="field.binding === columnBindings.LINKED_WORK_ORDER"
+                                                    class="sb-input"
+                                                    (blur)="onBlur($event, false, field.binding)"
+                                                    [class.read-only-input]="field.isReadOnly"
+                                                    [readonly]="field.isReadOnly"
+                                                    [formControlName]="field.binding"
+                                                    [matAutocomplete]="auto"/>
+                                            </ng-template>
+                                            
+                                        </ng-container>
+
+                                        <input
+                                            *ngSwitchCase="dataTypes.Number"
+                                            class="sb-input"
+                                            fxFlex="grow"
+                                            type="number"
+                                            [class.read-only-input]="field.isReadOnly"
+                                            [readonly]="field.isReadOnly"
+                                            [formControlName]="field.binding"/>
+
+                                        <mat-checkbox
+                                            *ngSwitchCase="dataTypes.Boolean"
+                                            class="checkbox-form-field"
+                                            [color]="'primary'"
+                                            [class.read-only-input]="field.isReadOnly"
+                                            (click)="field.isReadOnly ? $event.preventDefault() : $event"
+                                            [disabled]="field.isReadOnly"
+                                            [readonly]="field.isReadOnly"
+                                            [formControlName]="field.binding"></mat-checkbox>
+
+                                        <div *ngSwitchCase="dataTypes.Date" fxLayout="row" fxLayoutAlign="none center">
+                                            <input
+                                              fxFlex="80%"
+                                              class="sb-input"
+                                              [matDatepicker]="datePicker"
+                                              [class.read-only-input]="field.isReadOnly"
+                                              [readonly]="field.isReadOnly"
+                                              [formControlName]="field.binding">
+                                            <mat-datepicker-toggle matSuffix fxFlex="20%" [disabled]="field.isReadOnly" [for]="datePicker"></mat-datepicker-toggle>
+                                            <mat-datepicker #datePicker></mat-datepicker>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+            </div>
+        </form>
+    </div>
+    <mat-autocomplete (optionSelected)="onBlur($event, true, columnBindings.LINKED_WORK_ORDER)" #auto="matAutocomplete" autoActiveFirstOption>
+        <cdk-virtual-scroll-viewport class="autocomplete-test-viewport"
+          itemSize="25"
+          [ngStyle]="{'height': autocompleteHeight}">
+          <mat-option *cdkVirtualFor="let option of filteredAutocompleteOptions"
+            [value]="option"
+            class="autocomplete-item">
+            {{option}}
+          </mat-option>
+        </cdk-virtual-scroll-viewport>
+    </mat-autocomplete>
+
+</div>

@@ -1,0 +1,8 @@
+::ng-deep .column-picker.mat-mdc-select-panel {
+  columns: 4;
+  max-height: fit-content !important;
+}
+
+::ng-deep .column-picker-overlay-pane.cdk-overlay-pane {
+  width: auto !important;
+}

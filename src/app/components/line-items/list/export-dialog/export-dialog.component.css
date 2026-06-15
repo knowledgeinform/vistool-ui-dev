@@ -1,0 +1,16 @@
+.mat-form-field {
+  display:flex;
+  flex-direction: row;
+}
+
+.export-content-div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px
+}
+
+.export-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}

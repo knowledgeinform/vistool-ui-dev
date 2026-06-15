@@ -1,0 +1,36 @@
+<div class="space-login-column">
+  <div class="space-login-row">
+    <img class="space-logo" src="assets/images/SES-REDD-logos.png" alt="APL SES and REDD logo" />
+    <div class="space-login-column">
+      <h3 name="title"><strong>{{title}}</strong></h3>
+      <small class="frontpage-line-2">Powered by: <strong>SES/SIG</strong></small>
+    </div>
+    
+  </div>
+</div>
+
+<div class="login-container">
+  <mat-card fxFlex="30">
+    <mat-card-title>Login</mat-card-title>
+    <small>Please enter your 5-2-1 User ID and Password</small>
+    <form #f="ngForm">
+      <mat-form-field class="space-login-column">
+        <mat-label>5-2-1</mat-label>
+        <input name="username" id="username" matInput placeholder="Enter your 5-2-1" [formControl]="usernameFormControl" [errorStateMatcher]="matcher">
+        <mat-error *ngIf="usernameFormControl.hasError('username') && !usernameFormControl.hasError('required')">
+          Please enter a valid 5-2-1 User ID!
+        </mat-error>
+        <mat-error *ngIf="usernameFormControl.hasError('required')"> A valid 5-2-1 error is required to login!</mat-error>
+      </mat-form-field>
+      <mat-form-field class="space-login-column">
+        <mat-label>Password</mat-label>
+        <input name="password" id="password" type="password" matInput placeholder="Enter your password" [formControl]="passwordFormControl" [errorStateMatcher]="matcher">
+        <mat-error *ngIf="usernameFormControl.hasError('password') && !usernameFormControl.hasError('required')">
+          Please enter a valid password!
+        </mat-error>
+        <mat-error *ngIf="passwordFormControl.hasError('required')">A valid password is required to login!</mat-error>
+      </mat-form-field>
+      <button mat-raised-button color="primary" [disabled]="!f.valid || isAuthenticating" (click)="login()">{{!isAuthenticating ? 'Login' : 'Logging in...'}}</button>
+    </form>
+  </mat-card>
+</div>

@@ -1,0 +1,6 @@
+<div fxLayout="row"><mat-icon *ngIf="dialogConfig.icon" [class]="dialogConfig.alertType">{{dialogConfig.icon}}</mat-icon></div>
+<h1 mat-dialog-title>{{dialogConfig.title}}</h1>
+<div mat-dialog-content [innerHTML]="dialogConfig.content"></div>
+<div mat-dialog-actions>
+    <button mat-raised-button mat-dialog-close>Close</button>
+</div>

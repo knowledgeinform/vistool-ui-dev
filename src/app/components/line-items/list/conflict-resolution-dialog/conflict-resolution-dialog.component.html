@@ -1,0 +1,57 @@
+<h1 mat-dialog-title>Resolve Save Conflicts</h1>
+<div mat-dialog-content class="dialog-content">
+  <p>Some of your edits could not be saved because other users updated these rows.</p>
+  <p>Resolve each conflicted item below, then save your choices.</p>
+
+  <div class="summary">
+    <span>Conflicted part numbers: {{ rows.length }}</span>
+    <span>Resolved items: {{ getTotalResolvedCount() }}/{{ getTotalConflictCount() }}</span>
+  </div>
+
+  <mat-accordion multi>
+    <mat-expansion-panel *ngFor="let row of rows" [expanded]="row.expanded" (opened)="row.expanded = true" (closed)="row.expanded = false">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Part Number {{ row.partNumber }}
+        </mat-panel-title>
+        <mat-panel-description>
+          {{ isRowResolved(row) ? 'Resolved' : 'Needs Attention' }} {{ getResolvedCount(row) }}/{{ row.fields.length }}
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <ng-container *ngFor="let groupName of groupNames(row)">
+        <div class="group-heading">{{ groupName }}</div>
+
+        <div class="field-card" *ngFor="let field of groupFields(row)[groupName]">
+          <div class="field-header">
+            <span class="field-label">{{ field.label }}</span>
+            <span class="field-status" [class.resolved]="field.resolution" [class.unresolved]="!field.resolution">
+              {{ field.resolution ? 'Resolved' : 'Unresolved' }}
+            </span>
+          </div>
+
+          <div class="field-values">
+            <div><strong>Latest saved:</strong> {{ displayValue(field.latestValue) }}</div>
+            <div><strong>Current edit:</strong> {{ displayValue(field.mineValue) }}</div>
+          </div>
+
+          <mat-radio-group [(ngModel)]="field.resolution" (change)="onResolutionChange(row, field)" (click)="$event.stopPropagation()" class="resolution-options">
+            <mat-radio-button value="latest" (click)="$event.stopPropagation()">Use Latest</mat-radio-button>
+            <mat-radio-button value="mine" (click)="$event.stopPropagation()">Use Mine</mat-radio-button>
+            <mat-radio-button value="manual" [disabled]="!field.supportsManual" (click)="$event.stopPropagation()">Merge Manually</mat-radio-button>
+          </mat-radio-group>
+
+          <mat-form-field *ngIf="field.resolution === 'manual'" appearance="fill" class="manual-field" (click)="$event.stopPropagation()">
+            <mat-label>Manual value</mat-label>
+            <textarea matInput [id]="getManualFieldId(row, field)" [(ngModel)]="field.manualValue" rows="3" (click)="$event.stopPropagation()"></textarea>
+          </mat-form-field>
+        </div>
+      </ng-container>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" [disabled]="!canSave()" (click)="onSaveResolvedConflicts()">Save Resolved Conflicts</button>
+</div>

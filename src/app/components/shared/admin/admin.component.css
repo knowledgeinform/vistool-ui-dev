@@ -1,0 +1,14 @@
+.container {
+  margin: 20px;
+}
+
+.icon-align {
+  vertical-align: middle;
+}
+
+.user-container {
+  margin: 20px;
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+}

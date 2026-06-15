@@ -1,0 +1,75 @@
+.wj-control {
+  display: inline-block;
+  max-height: 80vh;
+  width: 100%;
+  vertical-align: top;
+}
+
+.wj-cell {
+  width: 33%;
+}
+
+.btn-margin {
+  margin: 0 .5% 1em;
+  display: flex;
+  flex-direction: row;
+}
+
+mat-icon {
+  cursor: pointer;
+}
+
+.base-container {
+  width: 93%;
+  max-width: 95%;
+  margin: 0 7em;
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.base-container-header {
+  display: contents;
+  margin: 0 0 0;
+}
+
+.base-container h1 {
+  padding-bottom: 0%;
+  margin: 0 0 0;
+}
+
+.base-container h1 {
+  padding-left: 1%;
+}
+
+mat-sidenav {
+  width: 30%;
+  float: right;
+  position: fixed;
+}
+
+.default-cursor {
+  cursor: auto;
+}
+
+.button-flex {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  max-width: 60vw;
+}
+
+.all-user-buttons {
+  justify-self: center;
+  align-self: center;
+}
+
+.editor-buttons {
+  display: flex;
+  flex-direction: row;
+  min-width: 40vw;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}

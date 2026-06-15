@@ -1,0 +1,8 @@
+mat-icon {
+    margin:0 auto;
+}
+mat-icon.success {
+    font-size: 48px;
+    height:48px;
+    width:48px
+}

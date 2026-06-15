@@ -1,0 +1,10 @@
+<div fxLayout="row" fxLayoutGap="36px">
+  <mat-drawer-container class="side-menu-container">
+    <mat-drawer-content>
+      <app-side-menu [menuItems]="appMenuConfig" [hiddenMenuItems]="hiddenMenuItems" [title]="title"></app-side-menu>
+      <router-outlet></router-outlet>
+    </mat-drawer-content>
+
+  </mat-drawer-container>
+
+</div>

@@ -1,0 +1,270 @@
+/* You can add global styles to this file, and also import other style files */
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+@import '@grapecity/wijmo.styles/wijmo.css';
+
+:root {
+  --ruby-red: #E02020;
+  --amber: #FA6400;
+  --citrine-yellow: #F7B500;
+  --esmerald-green: #6DD400;
+  --apatite: #32C5FF;
+  --light-apatite: #94c8dd;
+  --black: #000;
+  --graphite: #ababab;
+  --light-grey: #e0dddd;
+  --dark-blue: rgb(0, 0, 139);
+
+  /* Colorblind-accessible cell status colors */
+  --status-light-blue: #76FFFF;
+  --status-green: #33691E;
+  --status-orange: #FFA040;
+  --status-yellow: #FFD51E;
+  --status-dark-red: #7F0000;
+  --status-light-green: #76FF03;
+
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wj-control {
+  margin-left: 0.5%;
+}
+
+/* Override Wijmo styles */
+.wj-flexgrid .wj-state-sticky .wj-header {
+  opacity: 1;
+}
+
+.wj-flexgrid {
+  height: 100%;
+}
+
+.wj-cell.is-expedite {
+  font-weight: bold;
+}
+
+.wj-flexgrid .wj-cell {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  /* padding: 0.35rem 1rem; */
+  padding: 3px;
+  font-size: 0.8125rem;
+  vertical-align: middle;
+}
+
+.wj-cell.wj-header {
+  height: 4em;
+  white-space: pre-wrap !important;
+}
+
+/* Mimic mat-tooltip */
+.header-tooltip {
+  background: #616161e6;
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+  box-sizing: content-box;
+  color: #fff;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 10px;
+  transform: scale(1);
+  transform-origin: center top 0px;
+  margin: 14px;
+  max-width: 250px;
+  overflow: hidden;
+  padding-bottom: 6px;
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-top: 6px;
+  text-overflow: ellipsis;
+  white-space: pre-line;
+}
+
+.concurrent-editing-tooltip {
+  display: inline-block;
+}
+
+.concurrent-editing-tooltip .tooltip-content {
+  background: #616161e6;
+  border-radius: 4px;
+  box-shadow: none;
+  box-sizing: content-box;
+  left: 25%;
+  color: #fff;
+  visibility: hidden;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 10px;
+  position: inherit;
+  padding-bottom: 2px;
+  padding-left: 2px;
+  padding-right: 2px;
+  padding-top: 2px;
+}
+
+.concurrent-editing-tooltip:hover .tooltip-content {
+  visibility: visible;
+}
+
+.wj-flexgrid .wj-cell.wj-header,
+.wj-cell.wj-header.wj-align-right,
+.wj-cell.wj-header.wj-align-center {
+  text-align: left;
+}
+
+/*This rule is meant to exclude items that have the classes in the parenthesis*/
+.read-only:not(.wj-state-selected):not(.wj.state-multi-selected):not(.wj-cell.wj-group) {
+  background-color: var(--light-grey);
+}
+
+.wj-cell.wj-group {
+  background-color: var(--light-apatite);
+}
+
+/* Status Rules */
+.cell-test {
+  background-color: var(--status-orange);
+}
+
+.cell-kit-changed {
+  background-color: var(--status-light-blue);
+}
+
+.cell-in-process,
+.cell-in-progress {
+  background-color: var(--status-light-green);
+}
+
+.cell-on-hold {
+  background-color: var(--status-dark-red);
+  color: white;
+}
+
+.cell-test-nrr {
+  background-color: var(--apatite);
+}
+
+.cell-completed {
+  background-color: var(--status-green);
+  color: white;
+}
+
+.cell-kit-audit {
+  background-color: var(--status-yellow);
+}
+
+.in-process-icon,
+.in-progress-icon {
+  color: var(--status-light-green);
+}
+
+.test-icon {
+  color: var(--status-orange);
+}
+
+.on-hold-icon,
+.blocked-icon {
+  color: var(--status-dark-red);
+}
+
+.completed-icon {
+  color: var(--status-light-green);
+}
+
+.in-process-border {
+  border-left: 2px solid var(--esmerald-green);
+}
+
+.test-border {
+  border-left: 2px solid var(--amber);
+}
+
+.on-hold-border,
+.blocked-border {
+  border-left: 2px solid var(--ruby-red)
+}
+
+.completed-border {
+  border-left: 2px solid var(--black);
+}
+
+
+/* Material Desing Icon Styles*/
+/* Rules for sizing the icon. */
+.material-icons.md-18 {
+  font-size: 18px;
+}
+
+.material-icons.md-24 {
+  font-size: 24px;
+}
+
+.material-icons.md-36 {
+  font-size: 36px;
+}
+
+.material-icons.md-48 {
+  font-size: 48px;
+}
+
+/* Rules for using icons as black on a light background. */
+.material-icons.md-dark {
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.material-icons.md-dark.md-inactive {
+  color: rgba(0, 0, 0, 0.26);
+}
+
+/* Rules for using icons as white on a dark background. */
+.material-icons.md-light {
+  color: rgba(255, 255, 255, 1);
+}
+
+.material-icons.md-light.md-inactive {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+
+/* Base container rules to center the content */
+.base-container {
+  width: 90%;
+  margin: 0 auto;
+  padding-top: 2em;
+}
+
+.vertical {
+  height: 100%;
+  writing-mode: vertical-lr !important;
+  -ms-writing-mode: vertical-lr !important;
+}
+
+
+/* prevent overflowing over the headers */
+.wj-rowheaders,
+.wj-colheaders,
+.wj-topleft {
+  z-index: 7;
+}
+
+.normal-cell-borders {
+  border-left: none;
+  border-right: 1px solid rgba(0,0,0,.2);
+  border-bottom: 1px solid rgba(0,0,0,.1);
+}
+
+.concurrent-editing-borders {
+  border-left: 4px solid #ff00df;
+  border-right: 4px solid #ff00df;
+}

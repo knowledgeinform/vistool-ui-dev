@@ -1,0 +1,14 @@
+version: '3.7'
+volumes:
+  node_modules:
+services:
+  vistool-ui-dev:
+    build:
+      context: ../
+      dockerfile: docker/dev.Dockerfile
+    volumes:
+      - ../:/usr/src/app
+      - node_modules:/usr/src/app/node_modules
+    ports:
+      - "4200:4200"
+      - "49153:49153"

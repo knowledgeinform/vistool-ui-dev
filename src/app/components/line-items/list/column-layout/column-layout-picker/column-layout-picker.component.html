@@ -1,0 +1,6 @@
+<mat-form-field>
+    <mat-label>Column Layouts</mat-label>
+    <mat-select [formControl]="columnLayoutFormControl" (selectionChange)="updateColumnLayout()" [placeholder]="'Select Layout'">
+        <mat-option *ngFor="let columnLayout of columnLayouts" [value]="columnLayout">{{columnLayout?.name}}</mat-option>
+    </mat-select>
+</mat-form-field>

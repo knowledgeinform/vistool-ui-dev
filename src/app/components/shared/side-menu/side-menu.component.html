@@ -1,0 +1,21 @@
+<mat-drawer #drawer mode="side" opened>
+    <div fxLayout="row" fxLayoutGap="10px">
+        <h3>{{title}}</h3>
+    </div>
+    <div *ngIf="(menuItems.menuConfig).length" fxLayout="column wrap" fxLayoutAlign="end center">
+        <div *ngFor="let menuItem of (menuItems.menuConfig)" id="{{menuItem.groupName}}"> 
+            <div *ngFor="let item of menuItem?.menuItems" class="menu-items">
+                <mat-icon
+                id="{{item?.label}}_icon"
+                matTooltip="{{item?.label}}" 
+                (click)="actionOrRoute(item)" 
+                [ngClass]="{'disabled-icon': isDisabled(item)}"
+                fxLayoutAlign="center"
+                >
+                {{item?.iconName}}  
+            </mat-icon>
+            </div>
+            <mat-divider fxLayoutAlign="center center"></mat-divider>
+        </div>    
+    </div>
+</mat-drawer>

@@ -1,0 +1,30 @@
+h1 {
+    padding:1em;
+    max-width:33%;
+    margin-top:2em;
+}
+
+#frontpage-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.frontpage-header-left {
+  width: 50%;
+  margin: auto;
+}
+
+.side-menu-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+}
+
+app-side-menu {
+  width: 100%;
+  margin-right: 1em;
+}

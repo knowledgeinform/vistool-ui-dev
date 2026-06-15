@@ -1,0 +1,362 @@
+<div class="container">
+    <mat-icon>search</mat-icon>
+    <input class="search-bar" type="text" placeholder="Search or filter results..." matInput [matAutocomplete]="auto">
+    <mat-autocomplete #auto="matAutocomplete">
+        <mat-option *ngFor="let option of options" [value]="option">
+            {{option}}
+        </mat-option>
+    </mat-autocomplete>
+    <mat-divider></mat-divider>
+    <mat-sidenav-container class="example-container h-100">
+        <mat-sidenav #sidenav mode="side" [(opened)]="opened" position="end" (opened)="events.push('open!')"
+            (closed)="events.push('close!')">
+            <div>
+                <mat-progress-bar matTooltip="40% of work order steps complete" mode="determinate" value="40">
+                </mat-progress-bar>
+                <div class="sidenav-title">
+
+                    <div>
+                        <h2>7480-5460-09C (203)</h2>
+                        <div class="subheading"><small>COAX X-BAND MV RADIO TO WALL</small></div>
+                    </div>
+                    <button mat-icon-button (click)="sidenav.toggle()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </div>
+                <mat-divider></mat-divider>
+
+            </div>
+
+            <div class="sidebar-body">
+                <mat-expansion-panel class="sidebar-expansion-panel" expanded>
+                    <mat-expansion-panel-header class="sidebar-expansion-panel-header">
+                        <mat-panel-title>
+                            <b>Overall Status</b>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="sidebar-expansion-panel-body">
+                        <table>
+                            <tr>
+                                <th>Status:</th>
+                                <td>
+                                    <!-- <mat-form-field> -->
+                                    <mat-select required value="volvo">
+                                        <mat-option value="volvo">In Process</mat-option>
+                                        <mat-option value="saab">Blocked</mat-option>
+                                        <mat-option value="mercedes">Short Parts</mat-option>
+                                        <mat-option value="audi">Complete</mat-option>
+                                    </mat-select>
+                                    <!-- </mat-form-field> -->
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Qty Completed:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="4/6" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Current Step:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="1700 - SMT-PLACE-S-E" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Est. Time to Test:</th>
+                                <td>
+                                    <!-- <mat-form-field> -->
+                                    <input class="sb-input s-input p-05" matInput [matDatepicker]="ettPicker"
+                                        [formControl]="date">
+                                    <mat-datepicker-toggle matSuffix [for]="ettPicker"></mat-datepicker-toggle>
+                                    <mat-datepicker #ettPicker></mat-datepicker>
+                                    <!-- </mat-form-field> -->
+                                </td>
+                            </tr>
+                            <!---P&P would only be edited on the Line Item page or through P&P view?-->
+                            <!-- <tr>
+                                <th>P&P # of Mags</th>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <th>P&P Status</th>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <th>P&P Start Date</th>
+                                <td></td>
+                            </tr> -->
+                            <tr>
+                                <th>Est. Time to Complete:</th>
+                                <td>
+                                    <input class="sb-input p-05 s-input" matInput [matDatepicker]="etcPicker"
+                                        [formControl]="date">
+                                    <mat-datepicker-toggle matSuffix [for]="etcPicker"></mat-datepicker-toggle>
+                                    <mat-datepicker #etcPicker></mat-datepicker>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Expedite:</th>
+                                <td>
+                                    <mat-checkbox class="checkbox-form-field">Expedited</mat-checkbox>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </mat-expansion-panel>
+                <mat-expansion-panel class="sidebar-expansion-panel" expanded>
+                    <mat-expansion-panel-header class="sidebar-expansion-panel-header">
+                        <mat-panel-title>
+                            <b>People</b>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="sidebar-expansion-panel-body">
+                        <table>
+                            <tr>
+                                <th>Engineer:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="Matt Love" />
+                                    <div mat-card-avatar class="example-header-image mat-card-avatar-inline"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Mfg Engineer:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="James Brennan" />
+                                    <div mat-card-avatar class="example-header-image mat-card-avatar-inline"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Current Technician:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05" value="Zahscha Gonzalez-Medley" />
+                                    <div mat-card-avatar class="example-header-image mat-card-avatar-inline"></div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </mat-expansion-panel>
+                <mat-expansion-panel class="sidebar-expansion-panel" expanded>
+                    <mat-expansion-panel-header class="sidebar-expansion-panel-header">
+                        <mat-panel-title>
+                            <b>Work Details</b>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="sidebar-expansion-panel-body">
+                        <table>
+                            <tr>
+                                <th>Work Auth #:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="WA-021439" />
+                                    <a mat-icon-button
+                                        href="https://engapps.jhuapl.edu/WoReportWS/wareport/get?baseid=024938"
+                                        target="_blank">
+                                        <mat-icon>open_in_new</mat-icon>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Work Auth Due Date:</th>
+                                <td>
+                                    <input class="sb-input p-05 s-input read-only-input" matInput value="09/18/2020">
+                                    <!-- <mat-icon>today</mat-icon> -->
+                                    <mat-datepicker-toggle disabled>today</mat-datepicker-toggle>
+                                    <!-- <mat-datepicker-toggle matSuffix [for]="etcPicker"></mat-datepicker-toggle> -->
+                                    <!-- <mat-datepicker #etcPicker></mat-datepicker> -->
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>TA #:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="ISR23D5F" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Work Order #:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="F7480548009/209" />
+                                    <a mat-icon-button
+                                        href="https://engapps.jhuapl.edu/WoReportWS/woreport/get?baseid=F7480548009&lotid=209&splitid=0&subid=0"
+                                        target="_blank">
+                                        <mat-icon>open_in_new</mat-icon>
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Sector:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="SES" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Program:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="Europa Clipper" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Subsystem:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input" value="Clipper PME" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Flow:</th>
+                                <td>
+                                    <input class="sb-input s-input p-05 read-only-input"
+                                        matTooltip="Here is a detailed description for flow C" value="C-1" />
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </mat-expansion-panel>
+                <mat-expansion-panel class="sidebar-expansion-panel" expanded>
+                    <mat-expansion-panel-header class="sidebar-expansion-panel-header">
+                        <mat-panel-title>
+                            <b>Kit Details</b>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="sidebar-expansion-panel-body">
+                        <table>
+                            <tr>
+                                <th>EEE Kit Status:</th>
+                                <td>
+                                    <input class="s-input p-05 read-only-input"
+                                        matTooltip="Here is a breakdown of what is missing" value="Short 2 parts" />
+                                    <button mat-icon-button matTooltip="Go to Kit Status report">
+                                        <mat-icon>open_in_new</mat-icon>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Mech Kit Status:</th>
+                                <td>
+                                    <input class="s-input p-05 read-only-input" matTooltip="Link to the kit if needed"
+                                        value="Complete" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Kit Part Due Date</th>
+                                <td>
+                                    <input class="s-input p-05" matInput [matDatepicker]="kitPartPicker"
+                                        [formControl]="date">
+                                    <mat-datepicker-toggle matSuffix [for]="kitPartPicker"></mat-datepicker-toggle>
+                                    <mat-datepicker #kitPartPicker></mat-datepicker>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </mat-expansion-panel>
+                <mat-expansion-panel class="sidebar-expansion-panel" expanded>
+                    <mat-expansion-panel-header class="sidebar-expansion-panel-header">
+                        <mat-panel-title>
+                            <b>Action Items</b>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="sidebar-expansion-panel-body">
+                        <mat-selection-list>
+                            <mat-list-option>
+                                Do this one thing
+                            </mat-list-option>
+                            <mat-list-option>
+                                Do this other thing
+                            </mat-list-option>
+                            <mat-list-option>
+                                Do this other thing
+                            </mat-list-option>
+                            <mat-list-option>
+                                Do this other thing
+                            </mat-list-option>
+                        </mat-selection-list>
+                    </div>
+                </mat-expansion-panel>
+                <mat-expansion-panel class="sidebar-expansion-panel" expanded>
+                    <mat-expansion-panel-header class="sidebar-expansion-panel-header">
+                        <mat-panel-title>
+                            <b>Comments</b>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="sidebar-expansion-panel-body">
+                        <form class="comment-box">
+                            <mat-form-field class="w-100">
+                                <mat-label>Leave a comment</mat-label>
+                                <textarea rows="5" matInput></textarea>
+                            </mat-form-field>
+                            <button mat-flat-button color="primary">Submit</button>
+                        </form>
+                        <mat-divider></mat-divider>
+                        <mat-card class="comment-card">
+                            <mat-card-header>
+                                <div mat-card-avatar class="example-header-image"></div>
+                                <mat-card-title>Matt Love</mat-card-title>
+                                <mat-card-subtitle>5/25/2021 12:58 AM</mat-card-subtitle>
+                            </mat-card-header>
+                            <mat-card-content>
+                                <p>
+                                    This is the most recent comment for this Work Authorization.
+                                </p>
+                            </mat-card-content>
+                            <mat-card-actions>
+                                <button mat-button>REPLY</button>
+                            </mat-card-actions>
+                        </mat-card>
+                        <mat-card class="comment-card">
+                            <mat-card-header>
+                                <div mat-card-avatar class="example-header-image"></div>
+                                <mat-card-title>Matt Love</mat-card-title>
+                                <mat-card-subtitle>5/23/2021 11:31 AM</mat-card-subtitle>
+                            </mat-card-header>
+                            <mat-card-content>
+                                <p>
+                                    This is the first comment for this Work Authorization.
+                                </p>
+                            </mat-card-content>
+                            <mat-card-actions>
+                                <button mat-button>REPLY</button>
+                            </mat-card-actions>
+                        </mat-card>
+                    </div>
+                </mat-expansion-panel>
+            </div>
+        </mat-sidenav>
+        <mat-sidenav-content>
+          <div *ngIf="!isLoading">
+            <div class="page-body">
+                <div class="panels-container">
+                    <div class="mat-expansion-panel panel status-green" (click)="sidenav.toggle()" *ngFor="let item of displayedColumns; let i = index">
+                        <div class="panel-title mat-expansion-panel-header">
+                            <div class="mat-expansion-panel-header-title">
+                                <div>
+                                    <b>7480-5460-09C (203)</b>
+                                </div>
+                                <div class="panel-subtitle">
+                                    COAX X-BAND MV RADIO TO WALL
+                                </div>
+
+                            </div>
+                            <div class="mat-expansion-panel-header-description">
+                                <mat-chip-list>
+                                    <mat-chip matTooltip="Overall Status" class="fill-green chip-small">IN PROCESS
+                                    </mat-chip>
+                                </mat-chip-list>
+                                <mat-chip-list>
+                                    <mat-chip matTooltip="Current Step" class="chip-small">1700 - SMT-PLACE-S-E
+                                    </mat-chip>
+                                </mat-chip-list>
+                            </div>
+                            <div mat-card-avatar matTooltip="James Brennan" class="example-header-image"></div>
+                            <div mat-card-avatar matTooltip="Matt Love" class="example-header-image"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          </div>
+          <div *ngIf="isLoading">
+            <mat-spinner></mat-spinner>
+          </div>
+        </mat-sidenav-content>
+    </mat-sidenav-container>
+</div>

@@ -1,0 +1,30 @@
+<mat-toolbar fxLayout="row" class="mat-elevation-z6 primary mb-1">
+  <div class="header">
+    <div class="header-left">
+      <a routerLink=""><mat-icon>home</mat-icon></a>
+      <img class="space-logo" src="assets/images/SES-REDD-logos.png" alt="APL SES and REDD logo" />
+    </div>
+    <div class="spacer"></div>
+    <div class="header-right">
+      <div class="header-right-child right-text">
+        <h3 name="title"><b>{{title}}</b></h3>
+        <small class="frontpage-line-2">Powered by: <b>SES/SIG</b></small>
+        <!-- <a href="mailto:vistool-support@jhuapl.edu?subject=VisTool Feedback and Suggestions&body=Thank you for providing your feedback! Please include as much detail as possible. URLs, attachments, and screenshots are very helpful in processing your question or suggestion!">Questions & Feedback</a> -->
+      </div>
+      <ngx-avatar
+        *ngIf="authService.isAuthenticated()"
+        [matMenuTriggerFor]="profileMenu"
+        name="currentUsername"
+        textSizeRatio="2"
+        bgColor="primary"
+        class="avatar">
+      </ngx-avatar>
+      <mat-menu #profileMenu="matMenu">
+        <div class="user-info">{{userService.getCurrentUser()?.displayName}}</div>
+        <mat-divider></mat-divider>
+        <button mat-menu-item *ngIf="userService?.getCurrentUser()?.vistoolUserRole === VistoolUserRoleNames.ADMIN" routerLink="/admin">Admin</button>
+        <button mat-menu-item (click)="logout()">Log Out</button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>

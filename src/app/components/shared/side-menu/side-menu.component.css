@@ -1,0 +1,26 @@
+  mat-sidenav, mat-drawer {
+    width: 5vw;
+    padding: .5em;
+    overflow: hidden;
+  }
+  mat-icon {
+      display: block;
+      margin: 0 auto;
+      cursor: pointer;
+  }
+
+.menu-items,
+mat-divider {
+  margin-bottom: .75em;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.disabled-icon {
+  cursor:default;
+  color:var(--graphite);
+}
+
+.hidden-item {
+  display: none !important; /* Even though that this is consider bad practice it is necessary to remove the display flex */
+}

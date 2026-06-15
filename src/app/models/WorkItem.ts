@@ -1,0 +1,42 @@
+import * as _ from 'lodash';
+import { Kit } from './kit.enum';
+import { LineItem } from './LineItem';
+import { PickAndPlace } from './PickAndPlace';
+import { ProductionPlanning } from './ProductionPlanning';
+import { Status } from './Status';
+import { WorkItemDTO } from './WorkItemDTO';
+import { WorkOrderExists } from './WorkOrderExists';
+
+export class WorkItem implements WorkItemDTO {
+    id: number = null;
+    version: number = null;
+    parentLineItem: LineItem = null;
+    linkedWorkOrder: string = null;
+    serialNumber: string = null;
+    revision: string = null;
+    quantity: number = null;
+    quantityComplete: number = null;
+    balance: number = null;
+    subsystem: string = null;
+    pickAndPlace: PickAndPlace = null;
+    productionPlanning: ProductionPlanning = null;
+    status: Status = null;
+    statusComments: string = null;
+    manufacturingEngineer: string = null;
+    currentTechnician: string = null;
+    programPriority: number = null;
+    technicianPriority: number = null;
+    polymericsPriority: number = null;
+    inspectionPriority: number = null;
+    dateComplete: Date | string = null;
+    kitPartDueDate: Date | string = null;
+    estimateToComplete: Date | string = null;
+    estimateToTest: Date | string = null;
+    estimateReturnToAssembly: string | Date = null ;
+    eeeKit: Kit = null;
+    mechKit: Kit = null;
+    expedite: boolean = null;
+    comments: string = null;
+    workOrderExists: WorkOrderExists = null;
+}
+export const workItemKeys = _.keys(new WorkItem());

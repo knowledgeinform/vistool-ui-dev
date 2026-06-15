@@ -1,0 +1,69 @@
+<mat-sidenav-container>
+  <mat-sidenav-content>
+    <div class="base-container">
+      <div class="base-container-header">
+        <h1>{{title}}</h1>
+      </div>
+      <div class="btn-margin">
+        <div class="button-flex">
+          <app-column-picker [flex]="flex"></app-column-picker>
+          <app-column-layout-picker [flex]="flex" [filter]="filter"></app-column-layout-picker>
+          <div class="all-user-buttons">
+            <button mat-stroked-button color="primary" (click)="clearColumnFilters()" [disabled]="isLoading">
+              Clear Column Filters</button>
+          </div>
+          <div class="all-user-buttons">
+            <button (click)="saveColumnState()" mat-stroked-button color="primary" [disabled]="isLoading">Save Layout to
+              Cache</button>
+          </div>
+          <div class="all-user-buttons">
+            <button mat-raised-button [matMenuTriggerFor]="menu" [disabled]="isLoading">Quick Filters</button>
+            <mat-menu #menu="matMenu">
+              <button *ngFor="let menuItem of menuItemsForFilter" mat-menu-item (click)="toggleFilter(menuItem)">
+                <span [ngStyle]="{'font-weight': menuItem===activeFilter ? 'bold' : 'normal'}">Show {{menuItem}}</span></button>
+            </mat-menu>
+          </div>
+          <div class="all-user-buttons">
+            <button mat-raised-button (click)="onExportDisplay()" [disabled]="!columnsVisible || isLoading">Export
+              PDF</button>
+          </div>
+        </div>
+
+        <div *ngIf="currentUserRole === visToolRoleNames.ADMIN || currentUserRole === visToolRoleNames.EDITOR" class="editor-buttons">
+            <button id="resolve-changes-btn" mat-stroked-button color="secondary" *ngIf="showChangeResolver"
+              (click)="resolveAndSaveChanges()" [disabled]="isLoading">Resolve Changes</button>
+
+            <button id="split-item-btn" mat-stroked-button color="secondary" *ngIf="showSplit"
+              (click)="splitAndSaveWorkItems()" [disabled]="isLoading">Split Item</button>
+
+            <button mat-stroked-button color="primary" (click)="saveChanges()" [disabled]="isLoading">
+              Save Changes</button><span>{{listInternalService.lastSaved}}</span>
+
+
+        </div>
+
+      </div>
+
+      <mat-progress-bar *ngIf="isLoading" mode="indeterminate" class="btn-margin"></mat-progress-bar>
+      <div style="display:none">
+        <wj-list-box #columnPicker class="column-picker" panelClass="column-picker"></wj-list-box>
+      </div>
+
+      <wj-flex-grid #flex [autoGenerateColumns]="false" [stickyHeaders]="true" [headersVisibility]="'All'"
+        [showMarquee]="true" [allowPinning]="'SingleColumn'" [selectionMode]="'Cell'" [frozenColumns]=2
+        [(itemsSource)]="data" class="no-scrollbars" (initialized)="gridInitialization()">
+        <wj-flex-grid-filter #filter></wj-flex-grid-filter>
+        <ng-template wjFlexGridCellTemplate [cellType]="'RowHeader'" let-row="row" let-item="item">
+          <span *ngIf="sidenavOpened && detailsSidenav.row === row.index"
+            class="wj-glyph-asterisk default-cursor"></span>
+        </ng-template>
+      </wj-flex-grid>
+      <wj-auto-complete #workOrderAutoComplete max-items="20" [itemsSource]="autocompleteOptions">
+      </wj-auto-complete>
+    </div>
+  </mat-sidenav-content>
+
+  <mat-sidenav #sidenav mode="side" [(opened)]="sidenavOpened" position="end">
+    <app-details-sidenav #detailsSidenav [sidenav]="sidenav" [flex]="flex"></app-details-sidenav>
+  </mat-sidenav>
+</mat-sidenav-container>

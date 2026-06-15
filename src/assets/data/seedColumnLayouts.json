@@ -1,0 +1,785 @@
+[
+    {
+        "id": 1,
+        "userId": "",
+        "name": "Pick & Place",
+        "columnLayoutJson": {
+            "columns": [
+                {
+                    "width": 25,
+                    "header": "Program Priority",
+                    "binding": "programPriority",
+                    "dataType": 2,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 25,
+                    "header": "Expedite",
+                    "binding": "expedite",
+                    "dataType": 3,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 124,
+                    "header": "Part Number",
+                    "binding": "workAuthorizationPartNumber",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 66,
+                    "header": "S/N #",
+                    "binding": "workOrderSerialNumber",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 66,
+                    "header": "Revision",
+                    "binding": "workAuthorizationRevision",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 198,
+                    "header": "Description",
+                    "binding": "workAuthorizationDescription",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 25,
+                    "header": "P&P",
+                    "binding": "pickAndPlace.pickAndPlaceBool",
+                    "dataType": 3,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 25,
+                    "header": "Status",
+                    "binding": "status",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 98,
+                    "header": "Start Date",
+                    "binding": "pickAndPlace.targetStartDate",
+                    "dataType": 4,
+                    "format": "d",
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 121,
+                    "header": "Status Comments",
+                    "binding": "statusComments",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 35,
+                    "header": "Flow",
+                    "binding": "workAuthorizationFlowId",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 98,
+                    "header": "Customer",
+                    "binding": "workAuthorizationCustomer",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 35,
+                    "header": "EEE Kit",
+                    "binding": "eeeKit",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 35,
+                    "header": "Mech Kit",
+                    "binding": "mechKit",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 25,
+                    "header": "Qty.",
+                    "binding": "quantity",
+                    "dataType": 2,
+                    "isReadOnly": true,
+                    "isRequired": false,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 25,
+                    "header": "Bal.",
+                    "binding": "balance",
+                    "dataType": 2,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 55,
+                    "header": "Mfg. Eng.",
+                    "binding": "manufacturingEngineer",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 66,
+                    "header": "Tech.",
+                    "binding": "currentTechnician",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 69,
+                    "header": "ETT",
+                    "binding": "estimateToTest",
+                    "dataType": 4,
+                    "format": "d",
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 64,
+                    "header": "ETC",
+                    "binding": "estimateToComplete",
+                    "dataType": 4,
+                    "format": "d",
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 35,
+                    "header": "WO Exists",
+                    "binding": "workOrderExists",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 25,
+                    "header": "Loading Priorities",
+                    "binding": "pickAndPlace.loadingPriorities",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 91,
+                    "header": "Size & Mags",
+                    "binding": "pickAndPlace.sizeAndMagazines",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 174,
+                    "header": "P&P Notes",
+                    "binding": "pickAndPlace.pickAndPlaceNotes",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 120,
+                    "header": "WA #",
+                    "binding": "parentLineItem.workAuthorizationNumber",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 120,
+                    "header": "Dept.",
+                    "binding": "workAuthorizationDepartmentID",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 160,
+                    "header": "Subsystem",
+                    "binding": "subsystem",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 125,
+                    "header": "TA",
+                    "binding": "workAuthorizationTaskAuthorization",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 130,
+                    "header": "Due Date on WA",
+                    "binding": "workAuthorizationDueDate",
+                    "dataType": 4,
+                    "format": "d",
+                    "isReadOnly": true,
+                    "isRequired": false,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 130,
+                    "header": "Kit Part Due Date",
+                    "binding": "kitPartDueDate",
+                    "dataType": 4,
+                    "format": "d",
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 130,
+                    "header": "ETA to Assembly",
+                    "binding": "estimateReturnToAssembly",
+                    "dataType": 4,
+                    "format": "d",
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 170,
+                    "header": "WO #",
+                    "binding": "linkedWorkOrder",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 25,
+                    "header": "Qty. Complete",
+                    "binding": "quantityComplete",
+                    "dataType": 2,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 130,
+                    "header": "WA Submit Date",
+                    "binding": "workAuthorizationCreateDate",
+                    "dataType": 4,
+                    "format": "d",
+                    "isReadOnly": true,
+                    "isRequired": false,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 25,
+                    "header": "Technician Priority",
+                    "binding": "technicianPriority",
+                    "dataType": 2,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 25,
+                    "header": "Polymerics Priority",
+                    "binding": "polymericsPriority",
+                    "dataType": 2,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 25,
+                    "header": "Inspection Priority",
+                    "binding": "inspectionPriority",
+                    "dataType": 2,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 165,
+                    "header": "Comments",
+                    "binding": "comments",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 130,
+                    "header": "Date Complete",
+                    "binding": "dateComplete",
+                    "dataType": 4,
+                    "format": "d",
+                    "isReadOnly": true,
+                    "isRequired": false,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 25,
+                    "header": "PPO",
+                    "binding": "productionPlanning.productionPlanning",
+                    "dataType": 3,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 130,
+                    "header": "PPO Notes",
+                    "binding": "productionPlanning.productionPlanningNotes",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 130,
+                    "header": "Action Items",
+                    "binding": "productionPlanning.actionItems",
+                    "dataType": 1,
+                    "isReadOnly": true
+                },
+                {
+                    "width": 160,
+                    "header": "Current Step",
+                    "binding": "currentStep",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 300,
+                    "header": "Next Steps",
+                    "binding": "nextSteps",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "width": 25,
+                    "header": "id",
+                    "binding": "id",
+                    "dataType": 2,
+                    "visible": false,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 25,
+                    "header": "ParentLineItemId",
+                    "binding": "parentLineItem.id",
+                    "dataType": 2,
+                    "visible": false,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 25,
+                    "header": "Parent Line Item Version",
+                    "binding": "parentLineItem.version",
+                    "dataType": 2,
+                    "visible": false,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "header": "Line Item Number",
+                    "binding": "parentLineItem.lineItemNumber",
+                    "dataType": 1,
+                    "visible": false,
+                    "isReadOnly": true,
+                    "isRequired": false
+                },
+                {
+                    "width": 25,
+                    "header": "Order Quantity",
+                    "binding": "parentLineItem.quantity",
+                    "dataType": 2,
+                    "visible": false,
+                    "isReadOnly": true,
+                    "isRequired": false
+                }
+            ]
+        },
+        "visible": true
+    },
+    {
+        "id": 2,
+        "userId": "",
+        "name": "Non-Pick & Place",
+        "columnLayoutJson": {
+            "columns": [
+                {
+                    "binding": "programPriority",
+                    "header": "Program Priority",
+                    "isReadOnly": true,
+                    "dataType": 2,
+                    "width": 20
+                },
+                {
+                    "binding": "expedite",
+                    "header": "Expedite",
+                    "isReadOnly": true,
+                    "dataType": 3,
+                    "width": 22
+                },
+                {
+                    "binding": "workAuthorizationPartNumber",
+                    "header": "Part Number",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 134
+                },
+                {
+                    "binding": "workOrderSerialNumber",
+                    "header": "S/N #",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 57
+                },
+                {
+                    "width": 66,
+                    "header": "Revision",
+                    "binding": "workAuthorizationRevision",
+                    "dataType": 1,
+                    "isReadOnly": true,
+                    "cssClass": "read-only"
+                },
+                {
+                    "binding": "workAuthorizationDescription",
+                    "header": "Description",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 155
+                },
+                {
+                    "binding": "pickAndPlace.pickAndPlaceBool",
+                    "header": "P&P",
+                    "isReadOnly": true,
+                    "dataType": 3,
+                    "width": 23
+                },
+                {
+                    "binding": "status",
+                    "header": "Status",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 91
+                },
+                {
+                    "binding": "statusComments",
+                    "header": "Status Comments",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 118
+                },
+                {
+                    "binding": "workAuthorizationFlowId",
+                    "header": "Flow",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 39
+                },
+                {
+                    "binding": "workAuthorizationCustomer",
+                    "header": "Customer",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 103
+                },
+                {
+                    "binding": "eeeKit",
+                    "header": "EEE Kit",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 21
+                },
+                {
+                    "binding": "mechKit",
+                    "header": "Mech Kit",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 31
+                },
+                {
+                    "binding": "quantity",
+                    "header": "Qty.",
+                    "cssClass": "read-only",
+                    "isReadOnly": true,
+                    "dataType": 2,
+                    "width": 50
+                },
+                {
+                    "binding": "balance",
+                    "header": "Bal.",
+                    "isReadOnly": true,
+                    "dataType": 2,
+                    "width": 47
+                },
+                {
+                    "binding": "manufacturingEngineer",
+                    "header": "Mfg. Eng.",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 64
+                },
+                {
+                    "binding": "currentTechnician",
+                    "header": "Tech.",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 48
+                },
+                {
+                    "binding": "estimateToTest",
+                    "header": "ETT",
+                    "isReadOnly": true,
+                    "dataType": 4,
+                    "format": "d",
+                    "width": 69
+                },
+                {
+                    "binding": "estimateToComplete",
+                    "header": "ETC",
+                    "isReadOnly": true,
+                    "dataType": 4,
+                    "format": "d",
+                    "width": 64
+                },
+                {
+                    "binding": "workOrderExists",
+                    "header": "WO Exists",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 55,
+                    "isRequired": false
+                },
+                {
+                    "binding": "currentStep",
+                    "header": "Current Step",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 127
+                },
+                {
+                    "binding": "nextSteps",
+                    "header": "Next Steps",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 149
+                },
+                {
+                    "binding": "workAuthorizationDueDate",
+                    "header": "Due Date on WA",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 4,
+                    "format": "d",
+                    "width": 130
+                },
+                {
+                    "binding": "polymericsPriority",
+                    "header": "Polymerics Priority",
+                    "isReadOnly": true,
+                    "dataType": 2,
+                    "width": 23
+                },
+                {
+                    "binding": "inspectionPriority",
+                    "header": "Inspection Priority",
+                    "isReadOnly": true,
+                    "dataType": 2,
+                    "width": 20
+                },
+                {
+                    "binding": "pickAndPlace.loadingPriorities",
+                    "header": "Loading Priorities",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 112
+                },
+                {
+                    "binding": "pickAndPlace.sizeAndMagazines",
+                    "header": "Size & Mags",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 102
+                },
+                {
+                    "binding": "pickAndPlace.pickAndPlaceNotes",
+                    "header": "P&P Notes",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 174
+                },
+                {
+                    "binding": "parentLineItem.workAuthorizationNumber",
+                    "header": "WA #",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 120
+                },
+                {
+                    "binding": "workAuthorizationDepartmentID",
+                    "header": "Dept.",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 120
+                },
+                {
+                    "binding": "subsystem",
+                    "header": "Subsystem",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 160
+                },
+                {
+                    "binding": "workAuthorizationTaskAuthorization",
+                    "header": "TA",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 1,
+                    "width": 125
+                },
+                {
+                    "binding": "kitPartDueDate",
+                    "header": "Kit Part Due Date",
+                    "isReadOnly": true,
+                    "dataType": 4,
+                    "format": "d",
+                    "width": 130
+                },
+                {
+                    "binding": "pickAndPlace.targetStartDate",
+                    "header": "Start Date",
+                    "isReadOnly": true,
+                    "dataType": 4,
+                    "format": "d",
+                    "width": 101
+                },
+                {
+                    "binding": "estimateReturnToAssembly",
+                    "header": "ETA to Assembly",
+                    "isReadOnly": true,
+                    "dataType": 4,
+                    "format": "d",
+                    "width": 130
+                },
+                {
+                    "binding": "linkedWorkOrder",
+                    "header": "WO #",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 170
+                },
+                {
+                    "binding": "quantityComplete",
+                    "header": "Qty. Complete",
+                    "isReadOnly": true,
+                    "dataType": 2,
+                    "width": 100
+                },
+                {
+                    "binding": "workAuthorizationCreateDate",
+                    "header": "WA Submit Date",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 4,
+                    "format": "d",
+                    "width": 130
+                },
+                {
+                    "binding": "technicianPriority",
+                    "header": "Technician Priority",
+                    "isReadOnly": true,
+                    "dataType": 2,
+                    "width": 140
+                },
+                {
+                    "binding": "comments",
+                    "header": "Comments",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 165
+                },
+                {
+                    "binding": "dateComplete",
+                    "header": "Date Complete",
+                    "isReadOnly": true,
+                    "cssClass": "read-only",
+                    "dataType": 4,
+                    "format": "d",
+                    "width": 130
+                },
+                {
+                    "binding": "productionPlanning.productionPlanning",
+                    "header": "PPO",
+                    "isReadOnly": true,
+                    "dataType": 3,
+                    "width": 140
+                },
+                {
+                    "binding": "productionPlanning.productionPlanningNotes",
+                    "header": "PPO Notes",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 130
+                },
+                {
+                    "binding": "productionPlanning.actionItems",
+                    "header": "Action Items",
+                    "isReadOnly": true,
+                    "dataType": 1,
+                    "width": 130
+                },
+                {
+                    "binding": "id",
+                    "header": "id",
+                    "visible": false,
+                    "isReadOnly": true,
+                    "dataType": 2
+                },
+                {
+                    "binding": "parentLineItem.id",
+                    "header": "ParentLineItemId",
+                    "visible": false,
+                    "isReadOnly": true
+                },
+                {
+                    "binding": "parentLineItem.version",
+                    "header": "Parent Line Item Version",
+                    "visible": false,
+                    "isReadOnly": true
+                },
+                {
+                    "binding": "parentLineItem.workAuthorizationNumber",
+                    "header": "Parent Line Item Work Authorization",
+                    "visible": false,
+                    "isReadOnly": true
+                },
+                {
+                    "binding": "parentLineItem.lineItemNumber",
+                    "header": "Line Item Number",
+                    "visible": false,
+                    "isReadOnly": true
+                },
+                {
+                    "binding": "parentLineItem.quantity",
+                    "header": "Order Quantity",
+                    "visible": false,
+                    "isReadOnly": true
+                }
+            ]
+        },
+        "visible": true
+    }
+]
