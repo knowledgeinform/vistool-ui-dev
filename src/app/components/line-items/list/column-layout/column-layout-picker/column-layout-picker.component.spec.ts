@@ -43,7 +43,7 @@ describe('ColumnLayoutPickerComponent', () => {
   beforeEach(async () => {
     // This is the injectable that will be included in the providers.
     const columnLayoutSpy = jasmine.createSpyObj('ColumnLayoutService', ['getColumnLayoutsByUsername', 'getColumnLayoutsByVisibility']);
-    let userSpy = jasmine.createSpyObj('UserService', ['getCurrentUser']);
+    let userSpy = jasmine.createSpyObj('UserService', ['getCurrentUser', 'getEditableFields']);
     const columnLayoutInternalSpy = jasmine.createSpyObj('ColumnLayoutInternalService', ['getColumnLayouts']);
     await TestBed.configureTestingModule({
       imports: [
@@ -79,6 +79,7 @@ describe('ColumnLayoutPickerComponent', () => {
       loadPropsFrom: {},
       loadFromDTO: {}
     } as VisToolUser));
+    userServiceSpy.getEditableFields.and.returnValue(of(['*']));
     columnLayoutInternalService = TestBed.inject(ColumnLayoutInternalService) as jasmine.SpyObj<ColumnLayoutInternalService>;
     columnLayoutServiceSpy = TestBed.inject(ColumnLayoutService) as jasmine.SpyObj<ColumnLayoutService>;
     columnLayouts = require('../../../../../../assets/data/seedColumnLayouts.json');

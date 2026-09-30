@@ -22,10 +22,9 @@
         <mat-form-field>
           <mat-label>Select a role for this user</mat-label>
           <mat-select [(ngModel)]="user.vistoolUserRole">
-            <mat-option [value]="VistoolUserRoleNames.VIEWER">VIEWER</mat-option>
-            <mat-option disabled="true" [value]="VistoolUserRoleNames.COMMENTER">COMMENTER</mat-option>
-            <mat-option [value]="VistoolUserRoleNames.EDITOR">EDITOR</mat-option>
-            <mat-option [value]="VistoolUserRoleNames.ADMIN">ADMIN</mat-option>
+            <mat-option *ngFor="let role of availableRoles" [value]="role">
+              {{ role }}
+            </mat-option>
           </mat-select>
         </mat-form-field>
         <button *ngIf="usersToAssignRolesTo.length > 0"

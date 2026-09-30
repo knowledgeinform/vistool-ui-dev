@@ -18,7 +18,7 @@ import {UserService} from 'src/app/services/user.service';
 import {ApplicationConstants} from '../../../models/application-constants';
 import {ColumnBinding} from '../../../models/component-config/column-binding';
 import {loadingPrioritiesMap} from "../../../models/loading-priorities";
-import {VistoolUserRoleNames} from '../../../models/vistooluser/VisToolUserRole';
+import { VistoolUserRoleName, VistoolUserRoleNames } from '../../../models/vistooluser/VisToolUserRole';
 import {ListService} from '../../../services/list.service';
 import {ColumnLayoutPickerComponent} from './column-layout/column-layout-picker/column-layout-picker.component';
 import {ColumnPickerComponent} from './column-picker/column-picker.component';
@@ -54,7 +54,9 @@ export class ListComponent implements OnInit, OnDestroy {
   columnsToUse;
   visToolRoleNames = VistoolUserRoleNames;
   currentUser: VisToolUser = null;
-  currentUserRole = VistoolUserRoleNames.VIEWER;
+  currentUserRole: VistoolUserRoleName = VistoolUserRoleNames.VIEWER;
+  editableFields: string[] = [];
+  currentUserCanSave = false;
   sidenavOpened: boolean;
   columnsVisible: boolean;
   numUsersVisible = 2;
@@ -100,7 +102,13 @@ export class ListComponent implements OnInit, OnDestroy {
         .subscribe(currentUser => {
             this.currentUser = currentUser;
             this.currentUserRole = this.currentUser.vistoolUserRole;
-            this.columnsToUse = ListUtils.setColumnsToUse(columns, this.currentUser.vistoolUserRole);
+
+            this.userService.getEditableFields().subscribe(editableFields => {
+                this.editableFields = editableFields;
+                this.currentUserCanSave = editableFields.length > 0;
+                this.columnsToUse = ListUtils.setColumnsToUse(columns, editableFields);
+            });
+
             this.websocketService.connect();
 
             // init websocket connections
@@ -119,6 +127,10 @@ export class ListComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     let collectionViewSub = this.listInternalService.getPopulatedCollectionView().subscribe((workItemCollectionView) => {
       this.data = workItemCollectionView;
+
+      if (_.isNil(this.columnsToUse)) {
+        this.columnsToUse = ListUtils.setColumnsToUse(columns, this.editableFields);
+      }
 
       this.restoreColumnState();
       // Angular bug causes certain functionality not to work in initialization, but adding a wait with 0 seconds is a
@@ -471,7 +483,7 @@ export class ListComponent implements OnInit, OnDestroy {
     if (!_.isNil(columnLayout) && !_.isEmpty(columnLayout)) {
       // Turn the columnLayout into an object so that the isReadOnly field for each column can be set,
       // then stringify to set the flex.columnLayout
-      columnLayout = ListUtils.getColumnsToUseAsColumnLayoutString(JSON.parse(columnLayout).columns, this.currentUserRole);
+      columnLayout = ListUtils.getColumnsToUseAsColumnLayoutString(JSON.parse(columnLayout).columns, this.editableFields);
       this.flex.columnLayout = columnLayout;
 
       this.flex.getColumn(ColumnBinding.STATUS).dataMap = statusDataMap;

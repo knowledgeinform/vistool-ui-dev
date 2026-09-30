@@ -6,7 +6,7 @@ import { PickAndPlaceComponent } from '../components/pick-and-place/pick-and-pla
 import { List2Component } from '../components/line-items/list2/list-2.component';
 import { LoginComponent } from '../components/shared/login/login.component';
 import { AuthGuard } from '../shared/guards/auth.guard';
-import {AdminComponent} from '../components/shared/admin/admin.component';
+import { AdminComponent } from '../components/shared/admin/admin.component';
 import { RouterModule, Routes } from '@angular/router';
 import { VistoolUserRoleNames } from '../models/vistooluser/VisToolUserRole';
 
@@ -18,8 +18,7 @@ const routes: Routes = [
   {
     path: 'list',
     component: ListComponent,
-    canActivate: [AuthGuard],
-    data: { role: [VistoolUserRoleNames.VIEWER, VistoolUserRoleNames.ADMIN, VistoolUserRoleNames.COMMENTER, VistoolUserRoleNames.EDITOR] }
+    canActivate: [AuthGuard]
   },
   {
     path: 'list2',
@@ -36,7 +35,6 @@ const routes: Routes = [
     component: LineItemDetailComponent,
     canActivate: [AuthGuard]
   },
-  // following should be placed last since they are least specific routes
   {
     path: 'admin',
     component: AdminComponent,
@@ -45,14 +43,12 @@ const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'list',
-    data: { role: [VistoolUserRoleNames.VIEWER, VistoolUserRoleNames.ADMIN, VistoolUserRoleNames.COMMENTER, VistoolUserRoleNames.EDITOR] }
+    redirectTo: 'list'
   },
   {
     path: '',
     redirectTo: 'list',
-    pathMatch: 'full',
-    data: { role: [VistoolUserRoleNames.VIEWER, VistoolUserRoleNames.ADMIN, VistoolUserRoleNames.COMMENTER, VistoolUserRoleNames.EDITOR] }
+    pathMatch: 'full'
   }
 ];
 

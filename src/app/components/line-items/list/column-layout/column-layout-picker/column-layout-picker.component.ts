@@ -18,7 +18,6 @@ import { ListUtils } from '../../list-utils';
 import { colsToResize, columns } from '../../columns';
 import { MatSelect } from '@angular/material/select';
 import { DataType } from '@grapecity/wijmo';
-import { ColumnConfiguration } from 'src/app/models/component-config/column-configuration';
 
 @Component({
   selector: 'app-column-layout-picker',
@@ -33,6 +32,7 @@ export class ColumnLayoutPickerComponent {
   columnLayoutFormControl: FormControl<ColumnLayout>;
   currentUser = null;
   currentUserRole = VistoolUserRoleNames.VIEWER;
+  editableFields: string[] = [];
   columnsToUse = null;
 
   constructor(public columnLayoutService: ColumnLayoutService,
@@ -41,11 +41,16 @@ export class ColumnLayoutPickerComponent {
   ) {
     this.columnLayoutFormControl = new FormControl();
     this.columnLayoutFormControl.disable();
+
     this.userService.getCurrentUser().pipe(
       filter(user => !_.isNil(user) && !_.isNil(user.vistoolUserRole))
     ).subscribe(currentUser => {
       this.currentUser = currentUser;
       this.currentUserRole = this.currentUser.vistoolUserRole;
+    });
+
+    this.userService.getEditableFields().subscribe(editableFields => {
+      this.editableFields = editableFields;
     });
   }
 
@@ -55,8 +60,8 @@ export class ColumnLayoutPickerComponent {
         columnLayouts.forEach(layout => {
             let listOfColumns = ListUtils.changeIsReadOnlyToColConfigValue(columns, layout.columnConfigurations);
             // this.columnsToUse = ListUtils.getColumnsToUseAsColumnLayoutString(listOfColumns, this.currentUserRole);
-            layout.columnConfigurations = ListUtils.setColumnsToUse(listOfColumns, this.currentUserRole);
-            layout.columnLayoutJson = ListUtils.getColumnsToUseAsColumnLayoutString(layout.columnConfigurations, this.currentUserRole);
+            layout.columnConfigurations = ListUtils.setColumnsToUse(listOfColumns, this.editableFields);
+            layout.columnLayoutJson = ListUtils.getColumnsToUseAsColumnLayoutString(layout.columnConfigurations, this.editableFields);
             this.columnLayouts.push(layout);
           });
         this.columnLayoutFormControl.enable();

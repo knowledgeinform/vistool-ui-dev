@@ -50,7 +50,7 @@ describe('ListComponent', () => {
   beforeEach(async () => {
     let listInternalSpy = jasmine.createSpyObj('ListInternalService', ['getPopulatedCollectionView', 'toggleFilter', 'clearState', 'clearWOFieldsFromRow', 'linkWorkOrderAndSave']);
     let listSpy = jasmine.createSpyObj('ListService', ['getWorkOrderNumbers']);
-    let userSpy = jasmine.createSpyObj('UserService', ['getCurrentUser']);
+    let userSpy = jasmine.createSpyObj('UserService', ['getCurrentUser', 'getEditableFields']);
     let webSocketSpy = jasmine.createSpyObj('WebsocketService', ['connect', 'disconnect', 'subscribeToTopic', 'publishToTopic']);
     let columnLayoutInternalSpy = jasmine.createSpyObj('ColumnLayoutInternalService', ['getPinnedColumns', 'getColumnLayoutFromLocalStorage', 'saveColumnState']);
     let messageSpy = jasmine.createSpyObj('MessageService', ['showDialog', 'showSnackBar']);
@@ -317,6 +317,7 @@ describe('ListComponent', () => {
   it ('should subscribe to websocket when component initializes if user has editing permissions', () => {
     fixture.destroy()
     userServiceSpy.getCurrentUser.and.returnValue(of(new VistoolUserAdminMock()));
+    userServiceSpy.getEditableFields.and.returnValue(of(['*']));
     fixture = TestBed.createComponent(ListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

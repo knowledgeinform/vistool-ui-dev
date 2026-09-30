@@ -1,6 +1,6 @@
-version: '3.7'
 volumes:
   node_modules:
+
 services:
   vistool-ui-dev:
     build:

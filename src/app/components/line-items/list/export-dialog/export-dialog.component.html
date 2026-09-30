@@ -1,23 +1,73 @@
-<h1 mat-dialog-title>Export to PDF</h1>
+<h1 mat-dialog-title>Export</h1>
+
 <mat-dialog-content>
   <div class="export-content-div">
+
     <div>
-      Exporting will generate a PDF file with the currently displayed information. This includes selected columns and
-      relative column widths. To refine the PDF format, adjust the column layout.
+      Exporting will generate a file using the currently displayed information.
+      This includes the selected columns and their relative widths.
     </div>
+
     <div>
       <mat-form-field class="mat-form-field">
-        <mat-label>Select PDF width format:</mat-label>
-        <mat-select name="exportWidth" [(value)]="selectedWidth" [placeholder]="'PDF Width'">
-          <mat-option [value]="'page'">Page Width</mat-option>
-          <mat-option [value]="'actual'">Actual Size</mat-option>
+        <mat-label>Select export format:</mat-label>
+
+        <mat-select
+          name="exportFormat"
+          [(value)]="selectedFormat"
+          placeholder="Export Format">
+
+          <mat-option value="pdf">
+            PDF
+          </mat-option>
+
+          <mat-option value="excel">
+            Excel
+          </mat-option>
+
         </mat-select>
       </mat-form-field>
     </div>
+
+    <div *ngIf="selectedFormat === 'pdf'">
+      <mat-form-field class="mat-form-field">
+
+        <mat-label>Select PDF width format:</mat-label>
+
+        <mat-select
+          name="exportWidth"
+          [(value)]="selectedWidth"
+          placeholder="PDF Width">
+
+          <mat-option value="page">
+            Page Width
+          </mat-option>
+
+          <mat-option value="actual">
+            Actual Size
+          </mat-option>
+
+        </mat-select>
+      </mat-form-field>
+    </div>
+
   </div>
 </mat-dialog-content>
+
 <mat-dialog-actions class="export-buttons">
-  <button mat-raised-button (click)="onCancel()">Cancel</button>
-  <button mat-raised-button color="primary" [mat-dialog-close]="true" (click)="onExportDialog()"
-          [disabled]="!selectedWidth">Export</button>
+
+  <button mat-raised-button (click)="onCancel()">
+    Cancel
+  </button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="onExportDialog()"
+    [disabled]="isExportDisabled()">
+
+    Export
+
+  </button>
+
 </mat-dialog-actions>

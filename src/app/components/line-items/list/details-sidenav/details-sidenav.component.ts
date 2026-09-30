@@ -16,7 +16,7 @@ import { VeWo } from 'src/app/models/VeWo';
 import { ListUtils } from '../list-utils';
 import { UserService } from '../../../../services/user.service';
 import { filter } from 'rxjs';
-import { VistoolUserRoleNames } from '../../../../models/vistooluser/VisToolUserRole';
+import { VistoolUserRoleName } from '../../../../models/vistooluser/VisToolUserRole';
 
 @Component({
   selector: 'app-details-sidenav',
@@ -39,7 +39,8 @@ export class DetailsSidenavComponent implements OnInit {
 
   @Input() sidenav: MatSidenav;
   @Input() flex: wjcGrid.FlexGrid;
-  currentUserRole: VistoolUserRoleNames;
+  currentUserRole: VistoolUserRoleName;
+  editableFields: string[] = [];
 
   sidenavFormGroup: UntypedFormGroup;
   nonFormFields = {
@@ -60,6 +61,11 @@ export class DetailsSidenavComponent implements OnInit {
           this.currentUserRole = currentUser.vistoolUserRole;
           this.updateFieldBindings();
         });
+
+      this.userService.getEditableFields().subscribe(editableFields => {
+        this.editableFields = editableFields;
+        this.updateFieldBindings();
+      });
     }
   }
 
@@ -74,6 +80,8 @@ export class DetailsSidenavComponent implements OnInit {
       });
     });
 
+    this.updateFieldBindings();
+
     // this.lineItemService.getWorkOrderNumbers().subscribe((workOrders) => {
     //   this.autocompleteOptions = _.cloneDeep(workOrders);
     //   this.filteredAutocompleteOptions = _.cloneDeep(workOrders)
@@ -81,8 +89,12 @@ export class DetailsSidenavComponent implements OnInit {
   }
 
   private updateFieldBindings(): void {
+    if (_.isNil(this.sectionBindings)) {
+      return;
+    }
+
     _.each(this.sectionBindings, (section) => {
-      section.fields = ListUtils.setColumnsToUse(section.fields, this.currentUserRole);
+      section.fields = ListUtils.setColumnsToUse(section.fields, this.editableFields);
     });
 
     let outerFormGroupKVPairs = _.map(this.sectionBindings, (section) => {

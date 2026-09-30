@@ -5,11 +5,12 @@ import * as _ from 'lodash';
 import { ColumnConfiguration } from 'src/app/models/component-config/column-configuration';
 import { DataType } from '@grapecity/wijmo';
 import { ColumnBinding } from '../../../models/component-config/column-binding';
-import { VistoolUserRoleNames } from 'src/app/models/vistooluser/VisToolUserRole';
 import { HydratedWorkItem } from 'src/app/models/HydratedWorkItem';
 import { MessageService } from 'src/app/services/message.service';
 
 export class ListUtils {
+
+  private static readonly WILDCARD_FIELD_PERMISSION = '*';
 
   static formatExpediteCallback(sheet: any, event: wjcGrid.FormatItemEventArgs): void {
     const expedite = sheet.getCellData(event.row, ColumnBinding.EXPEDITE);
@@ -18,13 +19,12 @@ export class ListUtils {
       row.cssClass = (!_.isNil(expedite) && expedite) ? 'is-expedite' : '';
     }
   }
-
-  static formatStatusCallback(sheet: any, event: wjcGrid.FormatItemEventArgs): void {
-    const statusData = sheet.getCellData(event.row, event.col, true);
     /**
      * FIXME: This code needs to be refactored once we establish what the values of the Status column are.
      * Also need to figure out how to use icons (svg) inside the cells.
      */
+  static formatStatusCallback(sheet: any, event: wjcGrid.FormatItemEventArgs): void {
+    const statusData = sheet.getCellData(event.row, event.col, true);
 
     if (statusData !== undefined) {
       let classStyle = '';
@@ -63,13 +63,14 @@ export class ListUtils {
     if (statusData === Status.COMPLETED && currentDateComplete === null) {
       sheet.setCellData(event.row, ColumnBinding.DATE_COMPLETE, new Date());
     }
+
     // If the date exists but the status is not completed, the status must have reverted. Remove the date.
     if (statusData !== Status.COMPLETED && currentDateComplete !== null) {
       sheet.setCellData(event.row, ColumnBinding.DATE_COMPLETE, null);
     }
   }
 
-  // This function can be used to add a callback to any event that uses CellRangeEventArgs
+   // This function can be used to add a callback to any event that uses CellRangeEventArgs
   static triggerFunctionIfColumnChange(sheet: wjcGrid.FlexGrid, event: wjcGrid.CellRangeEventArgs, changedColumns, callback, ...args): void {
     if (event.panel === sheet.cells) {
       const col = sheet.columns[event.col];
@@ -79,7 +80,6 @@ export class ListUtils {
     }
   }
 
-
   static setIsRequiredToFalse(columns: ColumnConfiguration[] | wjcGrid.ColumnCollection) {
     columns.forEach((column) => {
       if (column.dataType !== DataType.String) {
@@ -88,37 +88,44 @@ export class ListUtils {
     });
   }
 
-  static setColumnsToUse(columns: ColumnConfiguration[], currentUserRole: VistoolUserRoleNames) {
-    // to prevent the constant from being modified the columnConfiguration array of objects needs to be cloned
-    let colsCopy = _.cloneDeep(columns);
+  static setColumnsToUse(columns: ColumnConfiguration[], editableFields: string[]) {
+    const colsCopy = _.cloneDeep(columns);
+    const canEditAll = !_.isNil(editableFields) && editableFields.includes(ListUtils.WILDCARD_FIELD_PERMISSION);
+
     return _.forEach(colsCopy, col => {
-      if (col.isReadOnly !== true) {
-        if (col.isReadOnly === 'EDITOR_OR_ADMIN') {
-          // This assignment checks if the roles are ADMIN or EDITOR and sets the isReadOnly flag to false.
-          col.isReadOnly = currentUserRole === VistoolUserRoleNames.ADMIN || currentUserRole === VistoolUserRoleNames.EDITOR ? false : true;
-        } else if (col.isReadOnly === 'VIEWER') {
-          col.isReadOnly = true;
-          col.cssClass = 'read-only';
+      if (col.isReadOnly === true) {
+        return;
+      }
+
+      const canEditColumn = canEditAll || (!_.isNil(editableFields) && editableFields.includes(col.binding));
+
+      col.isReadOnly = !canEditColumn;
+
+      if (canEditColumn) {
+        if (col.cssClass === 'read-only') {
+          delete col.cssClass;
         }
+      } else {
+        col.cssClass = 'read-only';
       }
     });
   }
 
-  /**
+    /**
    * This method is a wrapper for the 'setColumnsToUse' method that returns the result of that method as a string.
    * @param columns - the columns to be used
    * @param currentUserRole - the current user role
    */
-  static getColumnsToUseAsColumnLayoutString(columns: ColumnConfiguration[], currentUserRole: VistoolUserRoleNames) {
+  static getColumnsToUseAsColumnLayoutString(columns: ColumnConfiguration[], editableFields: string[]) {
     return JSON.stringify(
-      { 'columns': ListUtils.setColumnsToUse(columns, currentUserRole) }
+      { 'columns': ListUtils.setColumnsToUse(columns, editableFields) }
     );
   }
 
-  // This method iterates over the cloned columns constant then maps the value of the column config that
+    // This method iterates over the cloned columns constant then maps the value of the column config that
   // comes from the server and sets the isReadOnly and cssClass to be the same as the columns constant value for those properties.
   static changeIsReadOnlyToColConfigValue(originalColumnConfig: ColumnConfiguration[], columnLayoutConfig: ColumnConfiguration[]) {
-    let colsCopy = _.cloneDeep(originalColumnConfig);
+    const colsCopy = _.cloneDeep(originalColumnConfig);
 
     _.forEach(colsCopy, col => {
       _.forEach(columnLayoutConfig, layoutConfig => {
@@ -130,7 +137,6 @@ export class ListUtils {
       });
     });
     return columnLayoutConfig;
-
   }
 
   static formatSteps(sheet: any, event: wjcGrid.FormatItemEventArgs): void {
@@ -141,7 +147,7 @@ export class ListUtils {
       if (typeof stepData === 'string') {
         let stepArr = stepData.split(/[,]/);
         stepArr = _.filter(stepArr, (step) => !step.trim().startsWith('C '));
-        const formattedString = stepArr.slice(0, STEPS_TO_SHOW).join(", ");
+        const formattedString = stepArr.slice(0, STEPS_TO_SHOW).join(', ');
         const remainingSteps = stepArr.length > STEPS_TO_SHOW ? `, + ${stepArr.length - STEPS_TO_SHOW}` : '';
         event.cell.innerHTML = formattedString.concat(remainingSteps);
       }
@@ -162,18 +168,16 @@ export class ListUtils {
 
   static getAssociatedItemsByParentID(collectionView: any, currentItem: HydratedWorkItem) {
     return _.filter(collectionView.sourceCollection, (item) => {
-      return item.parentLineItem.id === currentItem.parentLineItem.id
+      return item.parentLineItem.id === currentItem.parentLineItem.id;
     });
   }
 
-  // Will return the delta quantity of all work Items
+   // Will return the delta quantity of all work Items
   static getQtyDelta(workItem: HydratedWorkItem[]): number {
-    // TODO: add condition that filters the items that are closed, completed, or stopped
-    let quantityOfAggregate = (workItem.length === 1) ? workItem[0].quantity : _.sumBy(workItem, (obj) => obj.quantity);
+    const quantityOfAggregate = (workItem.length === 1) ? workItem[0].quantity : _.sumBy(workItem, (obj) => obj.quantity);
     return workItem[0].parentLineItem.quantity - quantityOfAggregate;
   }
-
-  /**
+    /**
    * Sets the given cell to be vertically oriented, and sets the corresponding column width.
    * @param panel
    * @param cell
@@ -183,9 +187,7 @@ export class ListUtils {
   static formatVerticalHeaderCells(cell, width: number): any {
     console.log(typeof cell);
     console.log(cell);
-    // cell.cssClass += `<!--<span class="vertical">${cell.header}</span>-->`;
-    cell.cssClass += " vertical";
-    // cell.textAlign = 'left';
+    cell.cssClass += ' vertical';
     cell.size = width;
     return cell;
   }

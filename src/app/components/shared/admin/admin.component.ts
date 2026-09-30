@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy} from '@angular/core';
+import { AfterViewInit, Component, OnDestroy } from '@angular/core';
 import { VistoolUserRoleNames } from '../../../models/vistooluser/VisToolUserRole';
 import { UserService } from '../../../services/user.service';
 import { Router } from '@angular/router';
@@ -17,6 +17,7 @@ export class AdminComponent implements AfterViewInit, OnDestroy {
   VistoolUserRoleNames = VistoolUserRoleNames;
   public usersToAssignRolesTo: VisToolUser[] = [];
   public userSearchQuery: string = '';
+  public availableRoles: string[] = [];
   currentUser;
   subscriptions: Subscription[] = [];
   public pageIsLoaded: boolean = false;
@@ -28,13 +29,13 @@ export class AdminComponent implements AfterViewInit, OnDestroy {
 
     this.subscriptions.push(
       this.userService.getCurrentUser()
-      .pipe(
-        delay(1000),
-        filter(user => !_.isNil(user) && !_.isNil(user.vistoolUserRole))
+        .pipe(
+          delay(1000),
+          filter(user => !_.isNil(user) && !_.isNil(user.vistoolUserRole))
         )
-      .subscribe(currentUser => {
-        this.currentUser = currentUser
-      })
+        .subscribe(currentUser => {
+          this.currentUser = currentUser;
+        })
     );
   }
 
@@ -49,9 +50,12 @@ export class AdminComponent implements AfterViewInit, OnDestroy {
         if (_.isNil(user) || _.isNil(user.vistoolUserRole) || user.vistoolUserRole !== VistoolUserRoleNames.ADMIN) {
           this.router.navigate(['/**']);
         } else {
-          this.pageIsLoaded = true;
+          this.userService.getRoles().subscribe((roles) => {
+            this.availableRoles = roles;
+            this.pageIsLoaded = true;
+          });
         }
-      })
+      });
     }, 5000);
   }
 
@@ -61,7 +65,6 @@ export class AdminComponent implements AfterViewInit, OnDestroy {
       return this.messageService.showSnackBar(errorMsg, 'CLOSE', 5000);
     }
 
-    // get the user matching the search query and add to the array
     if (this.currentUser.username === this.userSearchQuery) {
       let errorMsg = `Invalid operation: Cannot change own permissions.`;
       return this.messageService.showSnackBar(errorMsg, 'CLOSE', 5000);
@@ -87,7 +90,7 @@ export class AdminComponent implements AfterViewInit, OnDestroy {
           let message = 'Roles saved!';
           this.messageService.showSnackBar(message, 'CLOSE', 10000);
         }
-      })
-    })
+      });
+    });
   }
 }

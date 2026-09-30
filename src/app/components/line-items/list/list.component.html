@@ -24,12 +24,11 @@
             </mat-menu>
           </div>
           <div class="all-user-buttons">
-            <button mat-raised-button (click)="onExportDisplay()" [disabled]="!columnsVisible || isLoading">Export
-              PDF</button>
+            <button mat-raised-button (click)="onExportDisplay()" [disabled]="!columnsVisible || isLoading"> Export </button>
           </div>
         </div>
 
-        <div *ngIf="currentUserRole === visToolRoleNames.ADMIN || currentUserRole === visToolRoleNames.EDITOR" class="editor-buttons">
+        <div *ngIf="currentUserCanSave" class="editor-buttons">
             <button id="resolve-changes-btn" mat-stroked-button color="secondary" *ngIf="showChangeResolver"
               (click)="resolveAndSaveChanges()" [disabled]="isLoading">Resolve Changes</button>
 

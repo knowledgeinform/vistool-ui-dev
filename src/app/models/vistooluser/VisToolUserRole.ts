@@ -1,8 +1,8 @@
 export abstract class VistoolUserRole {
   roleName: string;
-  canComment: boolean = false;
-  canEdit: boolean = false;
-  isAdmin: boolean = false;
+  canComment = false;
+  canEdit = false;
+  isAdmin = false;
 }
 
 export class Viewer extends VistoolUserRole {
@@ -27,9 +27,11 @@ export class Admin extends VistoolUserRole {
   isAdmin = true;
 }
 
-export enum VistoolUserRoleNames {
-  VIEWER = 'VIEWER',
-  COMMENTER = 'COMMENTER',
-  EDITOR = 'EDITOR',
-  ADMIN = 'ADMIN',
-}
+export const VistoolUserRoleNames = {
+  VIEWER: 'VIEWER',
+  COMMENTER: 'COMMENTER',
+  EDITOR: 'EDITOR',
+  ADMIN: 'ADMIN'
+} as const;
+
+export type VistoolUserRoleName = string;

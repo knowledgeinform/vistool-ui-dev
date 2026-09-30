@@ -1,4 +1,4 @@
-import {VistoolUserRoleNames} from './VisToolUserRole';
+import { VistoolUserRoleName, VistoolUserRoleNames } from './VisToolUserRole';
 
 export class VistoolUserDTO {
   department?: string;
@@ -9,7 +9,7 @@ export class VistoolUserDTO {
   office?: string;
   phoneNumber?: string;
   username?: string;
-  vistoolUserRole: VistoolUserRoleNames = VistoolUserRoleNames.VIEWER;
+  vistoolUserRole: VistoolUserRoleName = VistoolUserRoleNames.VIEWER;
 
   constructor() {
   }

@@ -2,6 +2,9 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.2.8.
 
+## Copyright
+© 2021 The Johns Hopkins University Applied Physics Laboratory LLC.  All Rights Reserved.
+
 ## Installation/Version Control Instructions
 VistoolUI uses git for version control. To clone the repository, type 'git clone https://sd-bitbucket.jhuapl.edu/scm/vis/vistool-ui.git' into your command line tool at the desired path.
 
